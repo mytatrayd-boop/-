@@ -33,7 +33,7 @@ def get(path: str):
 
 
 def main():
-    if len(sys.argv) != 3 or sys.argv[2] not in ("check", "release", "release-force", "submit-subs", "cancel-review", "submit-with-subs", "clear-drafts", "submit-with-group", "free-version"):
+    if len(sys.argv) != 3 or sys.argv[2] not in ("check", "release", "release-force", "submit-subs", "cancel-review", "submit-with-subs", "clear-drafts", "submit-with-group", "free-version", "resubmit"):
         sys.exit(__doc__)
     bundle, mode = sys.argv[1], sys.argv[2]
     app = get(f"/apps?filter[bundleId]={bundle}")["data"]
@@ -136,6 +136,29 @@ def main():
         if st >= 300:
             sys.exit(f"::error::submit -> {st}: {json.dumps(r)[:800]}")
         print("Submitted the version with its subscriptions for App Review.")
+        return
+    if mode == "resubmit":
+        # Resubmits the review submission Apple rejected (state UNRESOLVED_ISSUES): marks every rejected item
+        # resolved, then submits the SAME submission again (its approved items, e.g. subscriptions, stay in).
+        subs = [x for x in get(f"/apps/{app_id}/reviewSubmissions?filter[platform]=IOS&limit=20")["data"]
+                if x["attributes"].get("state") == "UNRESOLVED_ISSUES"]
+        if len(subs) != 1:
+            sys.exit(f"::error::expected exactly one submission with unresolved issues, found {len(subs)}")
+        sid = subs[0]["id"]
+        for it in get(f"/reviewSubmissions/{sid}/items?limit=50")["data"]:
+            a = it["attributes"]
+            print(f"  item {it['id']}: state {a.get('state')}; resolved {a.get('resolved')}")
+            if a.get("state") == "REJECTED" and not a.get("resolved"):
+                st, r = request("PATCH", f"/reviewSubmissionItems/{it['id']}", {"data": {
+                    "type": "reviewSubmissionItems", "id": it["id"], "attributes": {"resolved": True}}})
+                print(f"    resolve -> {st} {json.dumps(r, ensure_ascii=False)[:600] if st >= 300 else ''}")
+                if st >= 300:
+                    sys.exit("::error::could not mark the rejected item resolved")
+        st, r = request("PATCH", f"/reviewSubmissions/{sid}", {"data": {
+            "type": "reviewSubmissions", "id": sid, "attributes": {"submitted": True}}})
+        if st >= 300:
+            sys.exit(f"::error::resubmit -> {st}: {json.dumps(r, ensure_ascii=False)[:900]}")
+        print("Resubmitted to App Review:", sid)
         return
     if mode == "cancel-review":
         subs = get(f"/apps/{app_id}/reviewSubmissions?filter[platform]=IOS&limit=10")["data"]
