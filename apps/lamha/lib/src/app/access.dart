@@ -20,6 +20,8 @@ class LamhaAccess {
   static const monthlyId = 'lamha.monthly';
   static const yearlyId = 'lamha.yearly';
   static const productIds = {monthlyId, yearlyId};
+  /// Apple's standard EULA (App Review 3.1.2 asks for a working Terms of Use link in the app and the listing).
+  static const termsUrl = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
   static const privacyUrl = 'https://github.com/mytatrayd-boop/-/blob/claude/mobile-app-design-gxh65v/apps/lamha/store/PRIVACY.md';
   static const _untilKey = 'lamhaPaidUntil';
   static const _codeKey = 'lamhaCode';

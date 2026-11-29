@@ -527,6 +527,7 @@
   "paywallStartTrial": "ابدأ التجربة المجانية",
   "paywallRestore": "استعادة المشتريات",
   "paywallPrivacy": "سياسة الخصوصية",
+  "paywallTerms": "شروط الاستخدام (EULA)",
   "paywallChecking": "جارٍ التحقق من اشتراكك…",
   "paywallUnavailable": "المتجر غير متاح الآن. حاول لاحقًا.",
   "paywallVerifyFailed": "تعذّر التحقق من الاشتراك الآن. حاول لاحقًا، فلن يضيع اشتراكك.",

@@ -131,7 +131,10 @@ class PaywallScreen extends StatelessWidget {
           const SizedBox(height: 8),
           OutlinedButton(onPressed: store.restore, child: Text(t.paywallRestore)),
           TextButton(onPressed: () => showDialog<void>(context: context, builder: (_) => const CodeDialog()), child: Text(t.codeOpen)),
-          TextButton(onPressed: () => launchUrl(Uri.parse(LamhaAccess.privacyUrl), mode: LaunchMode.externalApplication), child: Text(t.paywallPrivacy)),
+          Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+            TextButton(onPressed: () => launchUrl(Uri.parse(LamhaAccess.termsUrl), mode: LaunchMode.externalApplication), child: Text(t.paywallTerms)),
+            TextButton(onPressed: () => launchUrl(Uri.parse(LamhaAccess.privacyUrl), mode: LaunchMode.externalApplication), child: Text(t.paywallPrivacy)),
+          ]),
         ]),
       ),
     );

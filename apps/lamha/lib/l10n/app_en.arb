@@ -110,6 +110,7 @@
   "paywallStartTrial": "Start free trial",
   "paywallRestore": "Restore purchases",
   "paywallPrivacy": "Privacy policy",
+  "paywallTerms": "Terms of Use (EULA)",
   "paywallChecking": "Checking your subscription…",
   "paywallUnavailable": "The store is not available now. Try again later.",
   "paywallVerifyFailed": "The subscription could not be verified now. Try again later; your subscription is not lost.",

@@ -492,6 +492,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get paywallPrivacy => 'Privacy policy';
 
   @override
+  String get paywallTerms => 'Terms of Use (EULA)';
+
+  @override
   String get paywallChecking => 'Checking your subscription…';
 
   @override

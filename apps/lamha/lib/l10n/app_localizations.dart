@@ -758,6 +758,12 @@ abstract class AppLocalizations {
   /// **'سياسة الخصوصية'**
   String get paywallPrivacy;
 
+  /// No description provided for @paywallTerms.
+  ///
+  /// In ar, this message translates to:
+  /// **'شروط الاستخدام (EULA)'**
+  String get paywallTerms;
+
   /// No description provided for @paywallChecking.
   ///
   /// In ar, this message translates to:

@@ -20,3 +20,7 @@
 • التأهيل الشامل: وزارة الموارد البشرية والتنمية الاجتماعية https://www.hrsd.gov.sa
 • حساب المواطن: https://www.ca.gov.sa
 • الدعم السكني: سكني https://sakani.sa
+
+الاشتراك: تجربة مجانية ٧ أيام ثم يتجدد تلقائيًا (شهري أو سنوي) ويمكنك الإلغاء في أي وقت من إعدادات حسابك على آبل.
+شروط الاستخدام: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+سياسة الخصوصية: https://github.com/mytatrayd-boop/-/blob/claude/mobile-app-design-gxh65v/apps/lamha/store/PRIVACY.md

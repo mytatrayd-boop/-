@@ -489,6 +489,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get paywallPrivacy => 'سياسة الخصوصية';
 
   @override
+  String get paywallTerms => 'شروط الاستخدام (EULA)';
+
+  @override
   String get paywallChecking => 'جارٍ التحقق من اشتراكك…';
 
   @override
