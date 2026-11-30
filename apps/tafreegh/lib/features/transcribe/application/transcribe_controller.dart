@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/app_failure.dart';
+import '../../history/application/history_providers.dart';
 import '../../quran/data/quran_repository.dart';
 import '../data/caption_source.dart';
 import '../data/youtube_caption_source.dart';
@@ -79,19 +82,34 @@ class TranscribeController extends Notifier<TranscribeState> {
         state = const TranscribeError(NoCaptionsFailure());
         return;
       }
-      state = TranscribeSuccess(
-        TranscriptResult(
-          videoId: track.videoId,
-          title: track.title,
-          isAuto: track.isAuto,
-          lines: lines,
-        ),
+      final result = TranscriptResult(
+        videoId: track.videoId,
+        title: track.title,
+        isAuto: track.isAuto,
+        lines: lines,
       );
+      // حفظ تلقائي بعد النجاح فقط، دون انتظار؛ فشله لا يمنع عرض النتيجة.
+      unawaited(_autoSave(result));
+      state = TranscribeSuccess(result);
     } on AppFailure catch (f) {
       if (run == _run) state = TranscribeError(f);
     } catch (_) {
       if (run == _run) state = const TranscribeError(UnknownFailure());
     }
+  }
+
+  Future<void> _autoSave(TranscriptResult result) async {
+    try {
+      await ref
+          .read(historyDbProvider)
+          .save(
+            videoId: result.videoId,
+            url: 'https://www.youtube.com/watch?v=${result.videoId}',
+            title: result.title,
+            isAuto: result.isAuto,
+            lines: result.lines,
+          );
+    } catch (_) {}
   }
 
   /// يعيد الحالة دون حفظ شيء؛ النتيجة المتأخرة تُتجاهل.

@@ -44,4 +44,15 @@ class AppStrings {
   // مصدر نص المصحف (شرط ترخيص Tanzil: ذكر المصدر + رابط tanzil.net)
   static const quranSourceCredit = 'نص القرآن: Tanzil.net';
   static const quranSourceUrl = 'https://tanzil.net';
+
+  // السجل (DESIGN §3)
+  static const history = 'السجل';
+  static const historyTabTranscripts = 'التفريغات';
+  static const delete = 'حذف';
+  static const deleteConfirmTitle = 'حذف هذا التفريغ؟';
+  static const historyEmptyTitle = 'لا توجد تفريغات بعد';
+  static const historyEmptyHint = 'الصق رابطاً من الشاشة الرئيسية';
+  static const backToHome = 'العودة';
+  static const historySkipped = 'تعذّر فتح بعض التفريغات';
+  static const historyLoadFailed = 'تعذّرت قراءة السجل';
 }

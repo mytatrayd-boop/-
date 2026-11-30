@@ -8,6 +8,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:tafreegh/app.dart';
 import 'package:tafreegh/core/app_failure.dart';
 import 'package:tafreegh/core/strings.dart';
+import 'package:tafreegh/features/history/application/history_providers.dart';
+import 'package:tafreegh/features/history/data/history_db.dart';
+import 'package:drift/native.dart';
 import 'package:tafreegh/features/quran/data/quran_repository.dart';
 import 'package:tafreegh/features/quran/domain/quran_index.dart';
 import 'package:tafreegh/features/transcribe/application/share_service.dart';
@@ -76,6 +79,9 @@ void main() {
       ProviderScope(
         overrides: [
           captionSourceProvider.overrideWithValue(src),
+          historyDbProvider.overrideWithValue(
+            HistoryDb(NativeDatabase.memory()),
+          ),
           quranRepositoryProvider.overrideWithValue(FakeQuranRepo(idx)),
           if (export != null) exportServiceProvider.overrideWithValue(export),
         ],

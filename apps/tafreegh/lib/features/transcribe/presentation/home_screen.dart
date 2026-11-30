@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/app_failure.dart';
 import '../../../core/strings.dart';
 import '../application/transcribe_controller.dart';
+import '../../history/presentation/history_screen.dart';
 import 'result_screen.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
@@ -60,7 +61,18 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final canStart = _controller.text.trim().isNotEmpty && !loading;
 
     return Scaffold(
-      appBar: AppBar(title: const Text(AppStrings.appName)),
+      appBar: AppBar(
+        title: const Text(AppStrings.appName),
+        actions: [
+          IconButton(
+            tooltip: AppStrings.history,
+            icon: const Icon(Icons.history),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const HistoryScreen()),
+            ),
+          ),
+        ],
+      ),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(16),
