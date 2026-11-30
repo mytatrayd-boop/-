@@ -19,6 +19,9 @@ class _Word {
   final bool breakBefore;
 }
 
+/// تجاوز مسموح لـ maxWords عند دمج سطر الكلمة الواحدة (SPEC §3 القاعدة 5).
+const _overflow = 2;
+
 const _terminators = '.؟!؛?۔';
 const _closers = ')]}»"\'”’';
 const _standaloneConjunctions = {'و', 'ف', 'ثم', 'لكن', 'ولكن', 'أو', 'او', 'بل'};
@@ -127,8 +130,8 @@ List<String> splitSentences(
     if (line.length == 1 && !_endsSentence(line.first) && lines.length > 1) {
       final prevOk = i > 0 &&
           !_endsSentence(lines[i - 1].last) &&
-          lines[i - 1].length + 1 <= maxWords;
-      final nextOk = i + 1 < lines.length && lines[i + 1].length + 1 <= maxWords;
+          lines[i - 1].length + 1 <= maxWords + _overflow;
+      final nextOk = i + 1 < lines.length && lines[i + 1].length + 1 <= maxWords + _overflow;
       if (prevOk) {
         lines[i - 1].addAll(line);
         lines.removeAt(i);

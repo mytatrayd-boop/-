@@ -11,7 +11,7 @@ void expectClean(List<String> out) {
   for (final l in out) {
     expect(l.trim(), isNotEmpty);
     expect(l, isNot(contains('\n')));
-    expect(RegExp(r'\d{1,2}:\d{2}').hasMatch(l), isFalse);
+    expect(RegExp(r'[\d٠-٩]{1,2}:[\d٠-٩]{2}').hasMatch(l), isFalse);
   }
 }
 
@@ -147,11 +147,19 @@ void main() {
     test('25 كلمة بالضبط لا تُقطع', () {
       expect(splitSentences([s(w(25), 0)]).length, 1);
     });
-    test('26 كلمة دون حرف عطف تُقطع عند 25', () {
-      final out = splitSentences([s('${w(25)} نهاية', 0)]);
-      // الكلمة الأخيرة مفردة فتُدمج بالسابق إن لم يتجاوز الحد، وإلا تبقى.
-      expect(out.length, 2);
-      expect(out.first.split(' ').length, 25);
+    test('25 كلمة ثم كلمة واحدة: لا يبقى سطر من كلمة واحدة', () {
+      final out = splitSentences([s('${w(25)} فهم', 0)]);
+      expect(out.length, 1);
+      expect(out.first.split(' ').length, 26);
+    });
+    test('24 كلمة ثم كلمتان: لا يبقى سطر من كلمة واحدة', () {
+      final out = splitSentences([s('${w(24)} فهم ز1', 0)]);
+      expect(out.every((l) => l.split(' ').length >= 2), isTrue);
+      expect(out.join(' ').split(' ').length, 26);
+    });
+    test('27 كلمة دون عطف: لا سطر من كلمة واحدة', () {
+      final out = splitSentences([s('${w(25)} فهم ز1', 0)]);
+      expect(out.every((l) => l.split(' ').length >= 2), isTrue);
     });
     test('تُقطع عند حرف عطف قرب المنتصف ويبدأ به السطر الجديد', () {
       final text = '${w(14, 'أ')} ثم ${w(15, 'ب')}';
