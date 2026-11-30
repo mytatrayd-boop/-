@@ -4,6 +4,9 @@
 /// المربوطة والهمزات، ويحذف الألف كلياً من مفتاح المقارنة حتى تتطابق كتابات مثل
 /// «الرحمن» و«الرحمان» و«الصراط» و«الصرط».
 final _marks = RegExp('[ؐ-ًؚ-ٰٟۖ-ۭـ]');
+/// واو متبوعة بألف خنجرية (الصلوٰة، الزكوٰة، الحيوٰة) تُحذف الواو لتطابق
+/// الكتابة الإملائية بالألف (الصلاة) بعد حذف الألف؛ في مفتاح المطابقة فقط.
+final _waawDagger = RegExp('و[ً-ٟ]*ٰ');
 final _nonLetters = RegExp(r'[^\p{L}]', unicode: true);
 
 const _charMap = {
@@ -22,7 +25,7 @@ const _charMap = {
 /// مفتاح مقارنة لكلمة واحدة؛ فارغ إن لم تحوِ حرفاً يُعتد به.
 String normalizeArabicWord(String word) {
   final buf = StringBuffer();
-  for (final rune in word.replaceAll(_marks, '').runes) {
+  for (final rune in word.replaceAll(_waawDagger, '').replaceAll(_marks, '').runes) {
     final ch = String.fromCharCode(rune);
     final mapped = _charMap[ch] ?? ch;
     // الألف والهمزة المفردة تُحذفان من المفتاح.
