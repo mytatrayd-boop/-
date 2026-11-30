@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'core/strings.dart';
 
@@ -12,11 +11,7 @@ class TafreeghApp extends StatelessWidget {
       title: AppStrings.appName,
       locale: const Locale('ar'),
       supportedLocales: const [Locale('ar')],
-      localizationsDelegates: const [
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-      ],
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
       builder: (context, child) =>
           Directionality(textDirection: TextDirection.rtl, child: child!),
       theme: ThemeData(colorSchemeSeed: Colors.teal, useMaterial3: true),

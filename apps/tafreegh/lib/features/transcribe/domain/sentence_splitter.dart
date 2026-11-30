@@ -25,7 +25,7 @@ const _standaloneConjunctions = {'و', 'ف', 'ثم', 'لكن', 'ولكن', 'أو
 
 final _bracketed = RegExp(r'\[[^\]]*\]');
 final _timeLike = RegExp(r'(?<![\d٠-٩])[\d٠-٩]{1,2}:[\d٠-٩]{2}(?::[\d٠-٩]{2})?(?:[.,][\d٠-٩]+)?(?![\d٠-٩])');
-final _afterTerminator = RegExp('([؟!؛۔?])(?=[^\\s$_terminators$_closers])');
+final _afterTerminator = RegExp('([؟!؛۔?])(?=[^\\s.؟!؛?۔)\\]}»"\'”’])');
 
 bool _endsSentence(String word) {
   var i = word.length;
@@ -66,7 +66,10 @@ List<String> splitSentences(
 
     var overlap = 0;
     final maxK = tokens.length < words.length ? tokens.length : words.length;
-    for (var k = maxK; k >= 2; k--) {
+    // تداخل زمني مع الجزء السابق دليل كافٍ لتكرار كلمة واحدة.
+    final timeOverlap = prevEnd != null && seg.startMs < prevEnd;
+    final minK = timeOverlap ? 1 : 2;
+    for (var k = maxK; k >= minK; k--) {
       var same = true;
       for (var j = 0; j < k; j++) {
         if (words[words.length - k + j].text != tokens[j]) {
