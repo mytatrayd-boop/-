@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'core/strings.dart';
+import 'features/transcribe/presentation/home_screen.dart';
+import 'theme/app_theme.dart';
 
 class TafreeghApp extends StatelessWidget {
   const TafreeghApp({super.key});
@@ -14,10 +16,10 @@ class TafreeghApp extends StatelessWidget {
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
       builder: (context, child) =>
           Directionality(textDirection: TextDirection.rtl, child: child!),
-      theme: ThemeData(colorSchemeSeed: Colors.teal, useMaterial3: true),
-      home: const Scaffold(
-        body: Center(child: Text(AppStrings.homePlaceholder)),
-      ),
+      theme: buildTheme(Brightness.light),
+      darkTheme: buildTheme(Brightness.dark),
+      themeMode: ThemeMode.system,
+      home: const HomeScreen(),
     );
   }
 }

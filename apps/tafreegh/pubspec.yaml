@@ -40,6 +40,7 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   youtube_explode_dart: ^3.1.0
+  share_plus: ^13.3.1
 
 dev_dependencies:
   flutter_test:
@@ -52,6 +53,7 @@ dev_dependencies:
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
   mocktail: ^1.0.5
+  flutter_launcher_icons: ^0.14.4
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -61,6 +63,18 @@ flutter:
   assets:
     - assets/quran/quran-uthmani.txt
     - assets/quran/LICENSE_TANZIL.txt
+    - assets/fonts/OFL_AmiriQuran.txt
+    - assets/fonts/OFL_IBMPlexSansArabic.txt
+
+  fonts:
+    - family: IBMPlexSansArabic
+      fonts:
+        - asset: assets/fonts/IBMPlexSansArabic-Regular.ttf
+        - asset: assets/fonts/IBMPlexSansArabic-Bold.ttf
+          weight: 700
+    - family: AmiriQuran
+      fonts:
+        - asset: assets/fonts/AmiriQuran-Regular.ttf
 
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
@@ -97,3 +111,10 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: assets/icon/icon.png
+  adaptive_icon_background: "#0F5C4D"
+  adaptive_icon_foreground: assets/icon/icon_foreground.png
