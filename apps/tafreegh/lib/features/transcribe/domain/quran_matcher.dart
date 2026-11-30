@@ -9,6 +9,12 @@ const minMatchWords = 4;
 /// لا تُميَّز لأنها شائعة في الكلام العادي (تفضيل ترك الآية غير مميّزة).
 const minShortAyahWords = 2;
 
+/// علامة الحذف عند عرض جزء من آية (قرار مؤقت، DECISIONS).
+const ellipsis = '…';
+
+/// إن بقي قبل المقطع أقل من هذا العدد من كلمات الآية يُمَدّ إلى بدايتها.
+const minPrefixWords = 3;
+
 /// يحوّل الجمل إلى أسطر: كلام عادي أو آية بنص المصحف الأصلي.
 /// دالة نقية بلا Flutter ولا شبكة؛ الفهرس يُبنى مرة واحدة بـ [buildQuranIndex].
 List<TranscriptLine> matchQuran(List<String> sentences, QuranIndex index) {
@@ -153,19 +159,53 @@ List<TranscriptLine> _matchSentence(String sentence, QuranIndex x) {
   }
 
   var cursor = 0;
-  for (final c in accepted) {
+  for (final c0 in accepted) {
+    final c = _extendToAyahStart(c0, keys, x, minStart: _lastEnd(accepted, c0));
     addNormal(cursor, tokIdx[c.sS], letters: false);
     var p = c.qS;
     while (p <= c.qE) {
       final a = x.ayahOf[p];
       final end = x.ayahLast[a] < c.qE ? x.ayahLast[a] : c.qE;
-      out.add(TranscriptLine.ayah(x.display.sublist(p, end + 1).join(' ')));
+      var text = x.display.sublist(p, end + 1).join(' ');
+      // علامة حذف في الجهة المقتطعة حتى لا يُشوَّه المعنى.
+      if (p > x.ayahFirst[a]) text = '$ellipsis $text';
+      if (end < x.ayahLast[a]) text = '$text $ellipsis';
+      out.add(TranscriptLine.ayah(text));
       p = end + 1;
     }
     cursor = tokIdx[c.sE] + 1;
   }
   addNormal(cursor, tokens.length, letters: false);
   return out;
+}
+
+/// نهاية المطابقة السابقة (موضع كلمة الجملة) كي لا يتداخل التمديد معها.
+int _lastEnd(List<_Cand> accepted, _Cand c) {
+  var m = -1;
+  for (final o in accepted) {
+    if (o.sE < c.sS && o.sE > m) m = o.sE;
+  }
+  return m + 1;
+}
+
+/// إن تبقّى قبل المقطع أقل من 3 كلمات من أول الآية (مثل «يا أيها» قبل «الذين
+/// آمنوا») يُمَدّ المقطع إلى بداية الآية، بشرط وجود تلك الكلمات في الجملة قبله
+/// وتطابق واحدة منها على الأقل (تسامحاً مع خطأ في الترجمة التلقائية).
+_Cand _extendToAyahStart(
+  _Cand c,
+  List<String> keys,
+  QuranIndex x, {
+  required int minStart,
+}) {
+  final first = x.ayahFirst[x.ayahOf[c.qS]];
+  final k = c.qS - first;
+  if (k <= 0 || k >= minPrefixWords || c.sS - k < minStart) return c;
+  var hits = 0;
+  for (var j = 0; j < k; j++) {
+    if (keys[c.sS - k + j] == x.keys[first + j]) hits++;
+  }
+  if (hits == 0) return c;
+  return _Cand(c.sS - k, c.sE, first, c.qE, c.errors, c.whole, c.gramKey);
 }
 
 String _displayKey(_Cand c, QuranIndex x) {

@@ -53,8 +53,11 @@ void main() {
     expect(r.length, 3);
     expect(r[0], const TranscriptLine.normal('قال الشيخ'));
     expect(r[1].kind, LineKind.ayah);
-    expect(ayah(13, 11), contains(r[1].text));
-    expect(r[1].text.split(' ').length, 10);
+    expect(r[1].text.startsWith('$ellipsis '), isTrue);
+    expect(r[1].text.endsWith(' $ellipsis'), isTrue);
+    final core = r[1].text.substring(2, r[1].text.length - 2);
+    expect(ayah(13, 11), contains(core));
+    expect(core.split(' ').length, 10);
     expect(r[2], const TranscriptLine.normal('وهذا مهم جدا'));
   });
 
@@ -72,14 +75,17 @@ void main() {
     final r = run('الله لا اله الا هو الحق القيوم لا تاخذه سنه ولا نوم');
     expect(r.length, 1);
     final words = ayah(2, 255).split(' ');
-    expect(r.single, TranscriptLine.ayah(words.take(12).join(' ')));
+    expect(r.single, TranscriptLine.ayah('${words.take(12).join(' ')} $ellipsis'));
   });
 
   test('خطآن في 12 كلمة لا يُقبلان معاً: لا تمتد الآية فوق السماح', () {
     final r = run('الله لا اله الا هو الحق القيوم لا تاخذه سنه ولا تعب');
     // لا يجوز أن يتضمن الناتج مقطعاً فيه كلمة الخطأ الأول والثاني معاً.
     for (final l in r.where((l) => l.kind == LineKind.ayah)) {
-      expect(l.text.split(' ').length, lessThan(12));
+      expect(
+        l.text.split(' ').where((w) => w != ellipsis).length,
+        lessThan(12),
+      );
     }
   });
 
@@ -135,5 +141,42 @@ void main() {
   test('الترقيم بعد الآية لا ينتج سطراً مستقلاً', () {
     final r = run('بسم الله الرحمن الرحيم .');
     expect(r, [TranscriptLine.ayah(ayah(1, 1))]);
+  });
+
+  test('2:43 تُميَّز كاملة رغم الألف الخنجرية (الصلاة والزكاة)', () {
+    final r = run('وأقيموا الصلاة وآتوا الزكاة واركعوا مع الراكعين');
+    expect(r, [TranscriptLine.ayah(ayah(2, 43))]);
+  });
+
+  test('الحياة الدنيا: بداية 6:32 بعلامة حذف في آخرها', () {
+    final r = run('وما الحياة الدنيا إلا لعب ولهو');
+    expect(r.length, 1);
+    expect(r.single.kind, LineKind.ayah);
+    expect(r.single.text, startsWith('وَمَا ٱلْحَيَوٰةُ ٱلدُّنْيَآ'));
+    expect(r.single.text.endsWith(' $ellipsis'), isTrue);
+  });
+
+  test('107:4-5 بلا ساهون: علامة حذف في آخر الجزء المقتطع', () {
+    final r = run('فويل للمصلين الذين هم عن صلاتهم');
+    expect(r, [
+      TranscriptLine.ayah(ayah(107, 4)),
+      TranscriptLine.ayah(
+        '${ayah(107, 5).split(' ').take(4).join(' ')} $ellipsis',
+      ),
+    ]);
+  });
+
+  test('جزء من أول الآية يُحذف آخره: علامة في النهاية فقط', () {
+    final r = run('الله لا اله الا هو الحي القيوم');
+    expect(r.single.text.endsWith(' $ellipsis'), isTrue);
+    expect(r.single.text.startsWith(ellipsis), isFalse);
+  });
+
+  test('بقاء أقل من 3 كلمات قبل المقطع: يُمَدّ إلى بداية الآية', () {
+    // «لى» خطأ في كلمة ثانية من 2:255؛ يُقلَّص الخطأ فيبقى «الله لا» قبل المقطع.
+    final w = ayah(2, 255).split(' ');
+    final r = run('الله لى اله الا هو الحي القيوم');
+    expect(r.length, 1);
+    expect(r.single.text, '${w.take(7).join(' ')} $ellipsis');
   });
 }

@@ -25,4 +25,14 @@ void main() {
     expect(normalizeArabicWord('ۖ'), '');
     expect(normalizeArabicWord('-'), '');
   });
+
+  test('الألف الخنجرية بعد واو: الصلاة/الزكاة/الحياة تطابق رسم المصحف', () {
+    expect(normalizeArabicWord('ٱلصَّلَوٰةَ'), normalizeArabicWord('الصلاة'));
+    expect(normalizeArabicWord('ٱلزَّكَوٰةَ'), normalizeArabicWord('الزكاة'));
+    expect(normalizeArabicWord('ٱلْحَيَوٰةُ'), normalizeArabicWord('الحياة'));
+    expect(normalizeArabicWord('مِشْكَوٰةٍ'), normalizeArabicWord('مشكاة'));
+    expect(normalizeArabicWord('ٱلنَّجَوٰةِ'), normalizeArabicWord('النجاة'));
+    // واو أصلية بلا ألف خنجرية لا تتأثر.
+    expect(normalizeArabicWord('وَلَهْوٌ'), 'ولهو');
+  });
 }
