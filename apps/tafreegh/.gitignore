@@ -46,3 +46,9 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# الجذر يتجاهل data/ ؛ مجلدات data في lib هي طبقة البيانات (ARCHITECTURE §3)
+!lib/**/data/
+!lib/**/data/**
+!test/**/data/
+!test/**/data/**
