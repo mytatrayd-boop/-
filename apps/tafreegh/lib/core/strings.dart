@@ -20,4 +20,8 @@ class AppStrings {
   // نوع مصدر الترجمة (SPEC §2)
   static const sourceManual = 'ترجمة يدوية';
   static const sourceAuto = 'ترجمة تلقائية (قد تحوي أخطاء)';
+
+  // مصدر نص المصحف (شرط ترخيص Tanzil: ذكر المصدر + رابط tanzil.net)
+  static const quranSourceCredit = 'نص القرآن: Tanzil.net';
+  static const quranSourceUrl = 'https://tanzil.net';
 }
