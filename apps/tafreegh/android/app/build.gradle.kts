@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace = "com.local.tafreegh"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 37 // مطلوب من androidx.core 1.19.0 (أعلى من افتراضي Flutter)
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
