@@ -24,10 +24,21 @@ const _overflow = 2;
 
 const _terminators = '.؟!؛?۔';
 const _closers = ')]}»"\'”’';
-const _standaloneConjunctions = {'و', 'ف', 'ثم', 'لكن', 'ولكن', 'أو', 'او', 'بل'};
+const _standaloneConjunctions = {
+  'و',
+  'ف',
+  'ثم',
+  'لكن',
+  'ولكن',
+  'أو',
+  'او',
+  'بل',
+};
 
 final _bracketed = RegExp(r'\[[^\]]*\]');
-final _timeLike = RegExp(r'(?<![\d٠-٩])[\d٠-٩]{1,2}:[\d٠-٩]{2}(?::[\d٠-٩]{2})?(?:[.,][\d٠-٩]+)?(?![\d٠-٩])');
+final _timeLike = RegExp(
+  r'(?<![\d٠-٩])[\d٠-٩]{1,2}:[\d٠-٩]{2}(?::[\d٠-٩]{2})?(?:[.,][\d٠-٩]+)?(?![\d٠-٩])',
+);
 final _afterTerminator = RegExp('([؟!؛۔?])(?=[^\\s.؟!؛?۔)\\]}»"\'”’])');
 
 bool _endsSentence(String word) {
@@ -128,10 +139,13 @@ List<String> splitSentences(
   while (i < lines.length) {
     final line = lines[i];
     if (line.length == 1 && !_endsSentence(line.first) && lines.length > 1) {
-      final prevOk = i > 0 &&
+      final prevOk =
+          i > 0 &&
           !_endsSentence(lines[i - 1].last) &&
           lines[i - 1].length + 1 <= maxWords + _overflow;
-      final nextOk = i + 1 < lines.length && lines[i + 1].length + 1 <= maxWords + _overflow;
+      final nextOk =
+          i + 1 < lines.length &&
+          lines[i + 1].length + 1 <= maxWords + _overflow;
       if (prevOk) {
         lines[i - 1].addAll(line);
         lines.removeAt(i);

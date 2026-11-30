@@ -4,8 +4,10 @@ import 'package:tafreegh/features/transcribe/domain/sentence_splitter.dart';
 CaptionSegment s(String t, int start, [int dur = 2000]) =>
     CaptionSegment(text: t, startMs: start, durationMs: dur);
 
-String w(int n, [String p = 'كلمة']) =>
-    List.generate(n, (i) => '$p${String.fromCharCode(0x0661 + i % 9)}').join(' ');
+String w(int n, [String p = 'كلمة']) => List.generate(
+  n,
+  (i) => '$p${String.fromCharCode(0x0661 + i % 9)}',
+).join(' ');
 
 void expectClean(List<String> out) {
   for (final l in out) {
@@ -30,20 +32,20 @@ void main() {
       expect(out, ['مرحبا بكم في القناة.']);
     });
     test('الأوقات داخل النص تُحذف', () {
-      final out = splitSentences([s('وصلنا عند 00:12 إلى النهاية 1:02:33 هنا.', 0)]);
+      final out = splitSentences([
+        s('وصلنا عند 00:12 إلى النهاية 1:02:33 هنا.', 0),
+      ]);
       expect(out.join(' '), isNot(contains(':')));
       expectClean(out);
     });
     test('أجزاء متتالية تُدمج في جملة واحدة', () {
-      final out = splitSentences([
-        s('الحمد لله', 0),
-        s('رب العالمين.', 1000),
-      ]);
+      final out = splitSentences([s('الحمد لله', 0), s('رب العالمين.', 1000)]);
       expect(out, ['الحمد لله رب العالمين.']);
     });
     test('أسطر داخل الجزء الواحد تصبح مسافات', () {
-      expect(splitSentences([s('هذا سطر\nوهذا آخر.', 0)]),
-          ['هذا سطر وهذا آخر.']);
+      expect(splitSentences([s('هذا سطر\nوهذا آخر.', 0)]), [
+        'هذا سطر وهذا آخر.',
+      ]);
     });
     test('تكرار الجزء حرفياً يُحذف', () {
       final out = splitSentences([
@@ -62,7 +64,10 @@ void main() {
       expect(out, ['نحن نتكلم اليوم عن موضوع مهم جدا.']);
     });
     test('المخرج لا يحوي الأوقات أبداً', () {
-      final out = splitSentences([s('جملة أولى.', 12000), s('جملة ثانية.', 65000)]);
+      final out = splitSentences([
+        s('جملة أولى.', 12000),
+        s('جملة ثانية.', 65000),
+      ]);
       expect(out.join('\n'), isNot(matches(RegExp(r'\d'))));
     });
   });
@@ -70,14 +75,19 @@ void main() {
   group('القاعدة 2: الترقيم', () {
     test('القطع عند كل علامة: . ؟ ! ؛ ? ۔', () {
       for (final m in ['.', '؟', '!', '؛', '?', '۔']) {
-        final out = splitSentences([s('هذه الجملة الأولى$m هذه الجملة الثانية$m', 0)]);
-        expect(out, ['هذه الجملة الأولى$m', 'هذه الجملة الثانية$m'],
-            reason: 'علامة $m');
+        final out = splitSentences([
+          s('هذه الجملة الأولى$m هذه الجملة الثانية$m', 0),
+        ]);
+        expect(out, [
+          'هذه الجملة الأولى$m',
+          'هذه الجملة الثانية$m',
+        ], reason: 'علامة $m');
       }
     });
     test('الفاصلة العادية لا تقطع', () {
-      expect(splitSentences([s('أولاً، ثانياً، ثالثاً', 0)]),
-          ['أولاً، ثانياً، ثالثاً']);
+      expect(splitSentences([s('أولاً، ثانياً، ثالثاً', 0)]), [
+        'أولاً، ثانياً، ثالثاً',
+      ]);
     });
     test('الترقيم يعمل عبر حدود الأجزاء', () {
       final out = splitSentences([
@@ -87,18 +97,17 @@ void main() {
       expect(out, ['انتهى الدرس.', 'ثم بدأ درس آخر.']);
     });
     test('علامة متبوعة بحرف دون مسافة تُقطع', () {
-      expect(splitSentences([s('كيف الحال؟بخير والحمد لله', 0)]),
-          ['كيف الحال؟', 'بخير والحمد لله']);
+      expect(splitSentences([s('كيف الحال؟بخير والحمد لله', 0)]), [
+        'كيف الحال؟',
+        'بخير والحمد لله',
+      ]);
     });
     test('علامة تليها علامة اقتباس تغلق الجملة', () {
       final out = splitSentences([s('قال «نعم.» ثم ذهب إلى البيت', 0)]);
       expect(out, ['قال «نعم.»', 'ثم ذهب إلى البيت']);
     });
     test('الترقيم يمنع القطع بالفجوات الزمنية', () {
-      final out = splitSentences([
-        s('بداية الحديث', 0),
-        s('ونهايته.', 10000),
-      ]);
+      final out = splitSentences([s('بداية الحديث', 0), s('ونهايته.', 10000)]);
       expect(out, ['بداية الحديث ونهايته.']);
     });
   });

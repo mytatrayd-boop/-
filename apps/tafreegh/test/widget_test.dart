@@ -9,7 +9,8 @@ void main() {
     await tester.pumpWidget(const ProviderScope(child: TafreeghApp()));
     expect(find.text(AppStrings.homePlaceholder), findsOneWidget);
     final dir = Directionality.of(
-        tester.element(find.text(AppStrings.homePlaceholder)));
+      tester.element(find.text(AppStrings.homePlaceholder)),
+    );
     expect(dir, TextDirection.rtl);
   });
 }

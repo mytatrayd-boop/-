@@ -75,7 +75,10 @@ void main() {
     final r = run('الله لا اله الا هو الحق القيوم لا تاخذه سنه ولا نوم');
     expect(r.length, 1);
     final words = ayah(2, 255).split(' ');
-    expect(r.single, TranscriptLine.ayah('${words.take(12).join(' ')} $ellipsis'));
+    expect(
+      r.single,
+      TranscriptLine.ayah('${words.take(12).join(' ')} $ellipsis'),
+    );
   });
 
   test('خطآن في 12 كلمة لا يُقبلان معاً: لا تمتد الآية فوق السماح', () {
@@ -152,7 +155,7 @@ void main() {
     final r = run('وما الحياة الدنيا إلا لعب ولهو');
     expect(r.length, 1);
     expect(r.single.kind, LineKind.ayah);
-    expect(r.single.text, startsWith('وَمَا ٱلْحَيَوٰةُ ٱلدُّنْيَآ'));
+    expect(r.single.text, startsWith(ayah(6, 32).split(' ').take(3).join(' ')));
     expect(r.single.text.endsWith(' $ellipsis'), isTrue);
   });
 
