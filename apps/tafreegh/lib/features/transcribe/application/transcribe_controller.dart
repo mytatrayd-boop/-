@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/app_failure.dart';
@@ -109,7 +110,10 @@ class TranscribeController extends Notifier<TranscribeState> {
             isAuto: result.isAuto,
             lines: result.lines,
           );
-    } catch (_) {}
+    } catch (e) {
+      // فشل الحفظ لا يمنع عرض النتيجة؛ يُسجَّل محلياً فقط (بلا تتبّع).
+      debugPrint('autosave failed: $e');
+    }
   }
 
   /// يعيد الحالة دون حفظ شيء؛ النتيجة المتأخرة تُتجاهل.

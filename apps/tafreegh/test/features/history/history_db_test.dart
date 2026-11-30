@@ -56,11 +56,46 @@ void main() {
   });
 
   test('إعادة تفريغ نفس الفيديو تحدّث ولا تكرّر', () async {
-    await add('a1111111111', DateTime.utc(2026, 1, 1));
+    await add('a1111111111', DateTime.utc(2026, 1, 1), auto: true);
     await add('a1111111111', DateTime.utc(2026, 2, 1), auto: true);
     final items = (await db.readAll()).items;
     expect(items, hasLength(1));
-    expect(items.single.isAuto, isTrue);
+    expect(items.single.createdAt.toUtc(), DateTime.utc(2026, 2, 1));
+  });
+
+  test('النسخة اليدوية لا تُستبدل بتلقائية', () async {
+    await add('a1111111111', DateTime.utc(2026, 1, 1));
+    await db.save(
+      videoId: 'a1111111111',
+      url: 'u2',
+      title: 'عنوان جديد',
+      isAuto: true,
+      lines: const [TranscriptLine.normal('نص تلقائي')],
+      now: DateTime.utc(2026, 2, 1),
+    );
+    final items = (await db.readAll()).items;
+    expect(items, hasLength(1));
+    expect(items.single.isAuto, isFalse);
+    expect(items.single.title, 'عنوان a1111111111');
+    expect(items.single.createdAt.toUtc(), DateTime.utc(2026, 1, 1));
+    expect(items.single.lines.first.text, 'قال تعالى');
+  });
+
+  test('التلقائية تُستبدل بيدوية، واليدوية بيدوية', () async {
+    await add('a1111111111', DateTime.utc(2026, 1, 1), auto: true);
+    await add('a1111111111', DateTime.utc(2026, 2, 1));
+    var items = (await db.readAll()).items;
+    expect(items.single.isAuto, isFalse);
+    await db.save(
+      videoId: 'a1111111111',
+      url: 'u',
+      title: 'أحدث',
+      isAuto: false,
+      lines: const [TranscriptLine.normal('x')],
+      now: DateTime.utc(2026, 3, 1),
+    );
+    items = (await db.readAll()).items;
+    expect(items.single.title, 'أحدث');
   });
 
   test('بلا حد للعدد', () async {

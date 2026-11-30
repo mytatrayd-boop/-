@@ -60,3 +60,38 @@ class UnknownFailure extends AppFailure {
   @override
   bool get retryable => true;
 }
+
+// ---- تنزيل الصوت (SPEC §9-7) ----
+
+/// فيديو محمي/مقيّد أو بلا مجرى صوت قابل للتنزيل. بلا إعادة محاولة تلقائية.
+class AudioUnavailableFailure extends AppFailure {
+  const AudioUnavailableFailure() : super(AppStrings.failAudioUnavailable);
+}
+
+/// انقطاع الاتصال أثناء التنزيل (بعد البدء).
+class DownloadInterruptedFailure extends AppFailure {
+  const DownloadInterruptedFailure()
+    : super(AppStrings.failDownloadInterrupted);
+  @override
+  bool get retryable => true;
+}
+
+class StorageFullFailure extends AppFailure {
+  const StorageFullFailure() : super(AppStrings.failStorageFull);
+  @override
+  bool get retryable => true;
+}
+
+/// انتهت المهلة: لا تقدّم لمدة 30 ثانية.
+class DownloadTimeoutFailure extends AppFailure {
+  const DownloadTimeoutFailure() : super(AppStrings.failDownloadTimeout);
+  @override
+  bool get retryable => true;
+}
+
+/// تعذّر التنزيل لسبب آخر (حفظ في MediaStore وغيره).
+class DownloadFailedFailure extends AppFailure {
+  const DownloadFailedFailure() : super(AppStrings.failDownload);
+  @override
+  bool get retryable => true;
+}

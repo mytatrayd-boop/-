@@ -3,48 +3,80 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/strings.dart';
+import '../../downloads/application/download_controller.dart';
+import '../../downloads/presentation/downloads_tab.dart';
 import '../../transcribe/application/transcribe_controller.dart';
 import '../../transcribe/presentation/result_screen.dart';
 import '../application/history_providers.dart';
 import '../data/history_db.dart';
 
-/// شاشة السجل. الهيكل جاهز لتبويبين: [_tabs] فيها تبويب التفريغات فقط الآن،
-/// وتبويب التنزيلات يُضاف في الميزة 6.
-class HistoryScreen extends ConsumerWidget {
+/// شاشة السجل: تبويبان "التفريغات" و"التنزيلات". يُتذكَّر آخر تبويب للجلسة.
+class HistoryScreen extends ConsumerStatefulWidget {
   const HistoryScreen({super.key});
 
-  static const _tabs = <_HistoryTab>[
-    _HistoryTab(AppStrings.historyTabTranscripts, _TranscriptsTab()),
-  ];
+  @override
+  ConsumerState<HistoryScreen> createState() => _HistoryScreenState();
+}
+
+class _HistoryScreenState extends ConsumerState<HistoryScreen>
+    with SingleTickerProviderStateMixin {
+  late final TabController _controller;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    // تبويب واحد: بلا شريط تبويب ظاهر حتى تُضاف التنزيلات.
-    final single = _tabs.length == 1;
-    return DefaultTabController(
-      length: _tabs.length,
-      child: Scaffold(
-        appBar: AppBar(
-          title: const Text(AppStrings.history),
-          leading: const BackButton(),
-          bottom: single
-              ? null
-              : TabBar(tabs: [for (final t in _tabs) Tab(text: t.label)]),
+  void initState() {
+    super.initState();
+    _controller = TabController(
+      length: 2,
+      vsync: this,
+      initialIndex: ref.read(historyTabProvider),
+    );
+    _controller.addListener(() {
+      if (!_controller.indexIsChanging) {
+        ref.read(historyTabProvider.notifier).select(_controller.index);
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final running = ref.watch(downloadControllerProvider) is DownloadRunning;
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text(AppStrings.history),
+        leading: const BackButton(),
+        bottom: TabBar(
+          controller: _controller,
+          tabs: [
+            const Tab(text: AppStrings.historyTabTranscripts),
+            Tab(
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Text(AppStrings.historyTabDownloads),
+                  if (running) ...[
+                    const SizedBox(width: 6),
+                    const Badge(key: Key('downloadsBadge'), label: Text('1')),
+                  ],
+                ],
+              ),
+            ),
+          ],
         ),
-        body: SafeArea(
-          child: single
-              ? _tabs.first.body
-              : TabBarView(children: [for (final t in _tabs) t.body]),
+      ),
+      body: SafeArea(
+        child: TabBarView(
+          controller: _controller,
+          children: const [_TranscriptsTab(), DownloadsTab()],
         ),
       ),
     );
   }
-}
-
-class _HistoryTab {
-  const _HistoryTab(this.label, this.body);
-  final String label;
-  final Widget body;
 }
 
 class _TranscriptsTab extends ConsumerWidget {

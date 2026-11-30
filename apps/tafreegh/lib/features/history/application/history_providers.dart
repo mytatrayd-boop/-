@@ -12,3 +12,14 @@ final historyDbProvider = Provider<HistoryDb>((ref) {
 final historyListProvider = StreamProvider<HistoryList>(
   (ref) => ref.watch(historyDbProvider).watchAll(),
 );
+
+/// آخر تبويب مفتوح في شاشة السجل (للجلسة فقط): 0 التفريغات، 1 التنزيلات.
+class HistoryTabNotifier extends Notifier<int> {
+  @override
+  int build() => 0;
+  void select(int i) => state = i;
+}
+
+final historyTabProvider = NotifierProvider<HistoryTabNotifier, int>(
+  HistoryTabNotifier.new,
+);

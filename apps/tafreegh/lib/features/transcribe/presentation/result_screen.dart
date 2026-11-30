@@ -2,6 +2,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/strings.dart';
+import '../../downloads/presentation/download_row.dart';
+import '../../history/application/history_providers.dart';
+import '../../history/presentation/history_screen.dart';
 import '../../../theme/app_theme.dart';
 import '../application/share_service.dart';
 import '../application/transcribe_controller.dart';
@@ -93,7 +96,19 @@ class ResultScreen extends ConsumerWidget {
                       fontWeight: FontWeight.w700,
                     ),
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 12),
+                  DownloadRow(
+                    videoId: result.videoId,
+                    title: result.title,
+                    onView: () {
+                      ref.read(historyTabProvider.notifier).select(1);
+                      Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => const HistoryScreen(),
+                        ),
+                      );
+                    },
+                  ),
                   for (final line in result.lines) _LineView(line: line),
                 ],
               ),

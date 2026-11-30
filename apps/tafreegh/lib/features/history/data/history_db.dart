@@ -24,6 +24,34 @@ class Transcripts extends Table {
   IntColumn get createdAt => integer()();
 }
 
+/// جدول التنزيلات: منفصل تماماً عن `transcripts` (لا مفتاح أجنبي).
+/// صفوف التنزيلات الناجحة فقط (SPEC §9-5). الرابط يُشتق من `video_id`.
+@TableIndex(name: 'downloads_created_at', columns: {#createdAt})
+class Downloads extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get videoId => text()();
+
+  /// عنوان الفيديو كما هو (للعرض).
+  TextColumn get title => text()();
+
+  /// اسم الملف الفعلي بعد التنظيف والترقيم، مثل `عنوان.m4a`.
+  TextColumn get fileName => text()();
+
+  /// الصيغة الحقيقية: `m4a`.
+  TextColumn get format => text()();
+  IntColumn get bitrateKbps => integer()();
+  IntColumn get sizeBytes => integer()();
+
+  /// مدة الملف (بيانات ملف لا أوقات جمل). قد تكون غير معروفة.
+  IntColumn get durationMs => integer().nullable()();
+
+  /// content:// URI من MediaStore (لا مسار).
+  TextColumn get contentUri => text()();
+
+  /// UTC بالمللي ثانية.
+  IntColumn get createdAt => integer()();
+}
+
 /// تفريغ محفوظ جاهز للعرض.
 class SavedTranscript {
   const SavedTranscript({
@@ -60,21 +88,24 @@ List<TranscriptLine> decodeLines(String json) {
   ];
 }
 
-@DriftDatabase(tables: [Transcripts])
+@DriftDatabase(tables: [Transcripts, Downloads])
 class HistoryDb extends _$HistoryDb {
   HistoryDb(super.e);
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (m) => m.createAll(),
-    // مسار الترقية المستقبلي: يُضاف هنا عند رفع schemaVersion.
-    onUpgrade: (m, from, to) async {},
+    onUpgrade: (m, from, to) async {
+      // 1 → 2: جدول التنزيلات فقط، دون المساس بـ transcripts.
+      if (from < 2) await m.createTable(downloads);
+    },
   );
 
-  /// يحفظ تفريغاً؛ إعادة تفريغ نفس الفيديو تحدّث السجل الموجود.
+  /// يحفظ تفريغاً؛ إعادة تفريغ نفس الفيديو تحدّث السجل الموجود صامتاً،
+  /// إلا أن النسخة اليدوية الموجودة لا تُستبدل بنسخة تلقائية (isAuto).
   Future<int> save({
     required String videoId,
     required String url,
@@ -95,6 +126,8 @@ class HistoryDb extends _$HistoryDb {
           ),
         ),
         target: [transcripts.videoId],
+        // يُحدَّث إن كانت المخزَّنة تلقائية، أو كانت الجديدة يدوية.
+        where: (old) => old.isAuto.equals(true) | Constant(!isAuto),
       ),
       TranscriptsCompanion.insert(
         videoId: videoId,

@@ -55,4 +55,43 @@ class AppStrings {
   static const backToHome = 'العودة';
   static const historySkipped = 'تعذّر فتح بعض التفريغات';
   static const historyLoadFailed = 'تعذّرت قراءة السجل';
+
+  // التنزيلات (SPEC §9، DESIGN §4). الصيغة m4a الحقيقية بلا تحويل (DECISIONS).
+  static const historyTabDownloads = 'التنزيلات';
+  static const downloadAudio = 'تنزيل الصوت (M4A)';
+  static const downloadLegalNote = 'للمحتوى الذي تملكه أو المسموح تنزيله';
+  static const downloadPreparing = 'جارٍ التحضير…';
+  static const downloadingLabel = 'جارٍ التنزيل';
+  static const cancelDownload = 'إلغاء التنزيل';
+  static const downloadCancelled = 'أُلغي التنزيل';
+  static const downloadDone = 'تم التنزيل ✓';
+  static const downloadSaved = 'تم حفظ الملف في الهاتف';
+  static const view = 'عرض';
+  static const downloadBusy = 'يوجد تنزيل جارٍ، انتظر أو ألغِه';
+  static const failAudioUnavailable = 'لا يمكن تنزيل صوت هذا الفيديو';
+  static const failDownloadInterrupted = 'انقطع الاتصال أثناء التنزيل';
+  static const failStorageFull =
+      'لا توجد مساحة كافية في الهاتف، فرّغ مساحة وأعد المحاولة';
+  static const failDownloadTimeout = 'انتهت مهلة التنزيل، حاول مرة أخرى';
+  static const failDownload = 'تعذّر التنزيل، حاول مرة أخرى';
+  static const retryDownload = 'إعادة المحاولة';
+  static const remove = 'إزالة';
+  static const removeFromList = 'إزالة من القائمة';
+  static const downloadsEmptyTitle = 'لا توجد تنزيلات بعد';
+  static const downloadsEmptyHint = 'اضغط «تنزيل الصوت» في شاشة النتيجة';
+  static const downloadsLoadFailed = 'تعذّرت قراءة التنزيلات';
+  static const downloadsSkipped = 'تعذّر فتح بعض الملفات';
+  static const fileMissing = 'الملف غير موجود';
+  static const play = 'تشغيل';
+  static const more = 'المزيد';
+  static const noPlayerApp = 'لا يوجد تطبيق لتشغيل الملف';
+  static const playFailed = 'تعذّر تشغيل الملف';
+  static const deleteFileTitle = 'حذف هذا الملف من الهاتف؟';
+  static const deleteFileNote = 'الحذف نهائي ولا يمكن التراجع عنه';
+  static const notificationChannelName = 'تنزيل الصوت';
+  static const notificationTitle = 'تفريغ: تنزيل الصوت';
+
+  static String downloadsTotal(int files, String size) =>
+      'المجموع: $files ${files == 1 ? 'ملف' : 'ملفات'}، $size';
+  static String downloadProgress(int percent) => '$percent%';
 }
