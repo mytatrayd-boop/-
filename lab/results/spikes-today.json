@@ -1,1 +1,1 @@
-{"generatedAt":"2026-12-03T21:18:47.568Z","day":"2026-12-03","source":"yahoo","universe":5350,"scanned":5103,"params":{"entry":"open","hold":3,"stop":true,"volMult":20,"minChange":0.2,"minPrice":0.5,"maxPrice":20},"signals":[]}
+{"generatedAt":"2026-12-04T10:58:28.601Z","day":"2026-12-03","source":"yahoo","universe":5350,"scanned":5236,"params":{"entry":"open","hold":3,"stop":true,"volMult":20,"minChange":0.2,"minPrice":0.5,"maxPrice":20},"signals":[]}
