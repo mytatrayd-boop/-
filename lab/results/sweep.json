@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-05T15:02:25.304Z",
+  "generatedAt": "2026-12-12T21:27:36.591Z",
   "source": "yahoo",
   "dataFrom": "2026-07-10",
-  "dataTo": "2026-12-04",
+  "dataTo": "2026-12-11",
   "defaults": {
     "pivotK": 3,
     "lookbackBars": 156,
@@ -52,10 +52,10 @@
         "volMult": 0,
         "rr": 1.5
       },
-      "trades": 256,
-      "winRate": 0.3516,
-      "avgR": -0.1294,
-      "returnPct": -2.388,
+      "trades": 272,
+      "winRate": 0.3419,
+      "avgR": -0.1531,
+      "returnPct": -3.125,
       "maxDD": 7.05
     },
     {
@@ -65,10 +65,10 @@
         "volMult": 0,
         "rr": 2
       },
-      "trades": 225,
-      "winRate": 0.3067,
-      "avgR": -0.0536,
-      "returnPct": -1.464,
+      "trades": 241,
+      "winRate": 0.2988,
+      "avgR": -0.0791,
+      "returnPct": -1.832,
       "maxDD": 7.941
     },
     {
@@ -78,10 +78,10 @@
         "volMult": 0,
         "rr": 3
       },
-      "trades": 190,
-      "winRate": 0.2684,
-      "avgR": 0.0241,
-      "returnPct": 3.064,
+      "trades": 205,
+      "winRate": 0.2585,
+      "avgR": -0.0118,
+      "returnPct": 1.051,
       "maxDD": 5.879
     },
     {
@@ -91,10 +91,10 @@
         "volMult": 1.2,
         "rr": 1.5
       },
-      "trades": 268,
-      "winRate": 0.3433,
-      "avgR": -0.1538,
-      "returnPct": -6.996,
+      "trades": 291,
+      "winRate": 0.3505,
+      "avgR": -0.1348,
+      "returnPct": -6.893,
       "maxDD": 7.364
     },
     {
@@ -104,10 +104,10 @@
         "volMult": 1.2,
         "rr": 2
       },
-      "trades": 247,
-      "winRate": 0.247,
-      "avgR": -0.3002,
-      "returnPct": -10.285,
+      "trades": 262,
+      "winRate": 0.2595,
+      "avgR": -0.2662,
+      "returnPct": -9.109,
       "maxDD": 10.285
     },
     {
@@ -117,11 +117,11 @@
         "volMult": 1.2,
         "rr": 3
       },
-      "trades": 230,
-      "winRate": 0.1913,
-      "avgR": -0.3429,
-      "returnPct": -8.977,
-      "maxDD": 8.977
+      "trades": 246,
+      "winRate": 0.1951,
+      "avgR": -0.3206,
+      "returnPct": -9.134,
+      "maxDD": 9.134
     },
     {
       "params": {
@@ -130,10 +130,10 @@
         "volMult": 1.8,
         "rr": 1.5
       },
-      "trades": 252,
-      "winRate": 0.3571,
-      "avgR": -0.115,
-      "returnPct": -9.536,
+      "trades": 264,
+      "winRate": 0.3598,
+      "avgR": -0.1078,
+      "returnPct": -9.249,
       "maxDD": 9.536
     },
     {
@@ -143,11 +143,11 @@
         "volMult": 1.8,
         "rr": 2
       },
-      "trades": 226,
-      "winRate": 0.2611,
-      "avgR": -0.3113,
-      "returnPct": -13.05,
-      "maxDD": 13.05
+      "trades": 237,
+      "winRate": 0.2574,
+      "avgR": -0.3421,
+      "returnPct": -13.324,
+      "maxDD": 13.324
     },
     {
       "params": {
@@ -156,11 +156,11 @@
         "volMult": 1.8,
         "rr": 3
       },
-      "trades": 210,
-      "winRate": 0.1905,
-      "avgR": -0.3116,
-      "returnPct": -12.12,
-      "maxDD": 12.302
+      "trades": 221,
+      "winRate": 0.1855,
+      "avgR": -0.3537,
+      "returnPct": -12.981,
+      "maxDD": 12.981
     },
     {
       "params": {
@@ -169,10 +169,10 @@
         "volMult": 0,
         "rr": 1.5
       },
-      "trades": 257,
-      "winRate": 0.3502,
-      "avgR": -0.1069,
-      "returnPct": -2.333,
+      "trades": 275,
+      "winRate": 0.3382,
+      "avgR": -0.1381,
+      "returnPct": -3.505,
       "maxDD": 7.599
     },
     {
@@ -182,10 +182,10 @@
         "volMult": 0,
         "rr": 2
       },
-      "trades": 221,
-      "winRate": 0.3032,
-      "avgR": -0.1147,
-      "returnPct": -3.696,
+      "trades": 239,
+      "winRate": 0.2929,
+      "avgR": -0.1437,
+      "returnPct": -4.486,
       "maxDD": 8.248
     },
     {
@@ -195,10 +195,10 @@
         "volMult": 0,
         "rr": 3
       },
-      "trades": 189,
-      "winRate": 0.254,
-      "avgR": -0.0312,
-      "returnPct": 1.647,
+      "trades": 205,
+      "winRate": 0.2439,
+      "avgR": -0.0678,
+      "returnPct": -0.871,
       "maxDD": 6.438
     },
     {
@@ -208,10 +208,10 @@
         "volMult": 1.2,
         "rr": 1.5
       },
-      "trades": 267,
-      "winRate": 0.3558,
-      "avgR": -0.1407,
-      "returnPct": -6.927,
+      "trades": 289,
+      "winRate": 0.3668,
+      "avgR": -0.111,
+      "returnPct": -6.539,
       "maxDD": 7.249
     },
     {
@@ -221,10 +221,10 @@
         "volMult": 1.2,
         "rr": 2
       },
-      "trades": 247,
-      "winRate": 0.2632,
-      "avgR": -0.2765,
-      "returnPct": -11.205,
+      "trades": 263,
+      "winRate": 0.2814,
+      "avgR": -0.2109,
+      "returnPct": -9.688,
       "maxDD": 11.205
     },
     {
@@ -234,10 +234,10 @@
         "volMult": 1.2,
         "rr": 3
       },
-      "trades": 228,
-      "winRate": 0.2237,
-      "avgR": -0.16,
-      "returnPct": -6.995,
+      "trades": 243,
+      "winRate": 0.2263,
+      "avgR": -0.146,
+      "returnPct": -7.123,
       "maxDD": 7.782
     },
     {
@@ -247,10 +247,10 @@
         "volMult": 1.8,
         "rr": 1.5
       },
-      "trades": 239,
-      "winRate": 0.3473,
-      "avgR": -0.1255,
-      "returnPct": -8.936,
+      "trades": 250,
+      "winRate": 0.348,
+      "avgR": -0.124,
+      "returnPct": -8.719,
       "maxDD": 9.275
     },
     {
@@ -260,11 +260,11 @@
         "volMult": 1.8,
         "rr": 2
       },
-      "trades": 216,
-      "winRate": 0.2546,
-      "avgR": -0.3208,
-      "returnPct": -12.302,
-      "maxDD": 12.418
+      "trades": 226,
+      "winRate": 0.2522,
+      "avgR": -0.3497,
+      "returnPct": -12.518,
+      "maxDD": 12.518
     },
     {
       "params": {
@@ -273,11 +273,11 @@
         "volMult": 1.8,
         "rr": 3
       },
-      "trades": 202,
-      "winRate": 0.1881,
-      "avgR": -0.3127,
-      "returnPct": -11.782,
-      "maxDD": 12.174
+      "trades": 212,
+      "winRate": 0.184,
+      "avgR": -0.3532,
+      "returnPct": -12.585,
+      "maxDD": 12.585
     },
     {
       "params": {
@@ -286,11 +286,11 @@
         "volMult": 0,
         "rr": 1.5
       },
-      "trades": 244,
-      "winRate": 0.3525,
-      "avgR": -0.0669,
-      "returnPct": 0.62,
-      "maxDD": 5.842
+      "trades": 263,
+      "winRate": 0.3384,
+      "avgR": -0.1058,
+      "returnPct": -1.211,
+      "maxDD": 6.46
     },
     {
       "params": {
@@ -299,10 +299,10 @@
         "volMult": 0,
         "rr": 2
       },
-      "trades": 215,
-      "winRate": 0.3116,
-      "avgR": -0.097,
-      "returnPct": -2.135,
+      "trades": 234,
+      "winRate": 0.3034,
+      "avgR": -0.1191,
+      "returnPct": -3.378,
       "maxDD": 6.515
     },
     {
@@ -312,10 +312,10 @@
         "volMult": 0,
         "rr": 3
       },
-      "trades": 186,
-      "winRate": 0.2581,
-      "avgR": -0.0289,
-      "returnPct": 0.839,
+      "trades": 202,
+      "winRate": 0.2376,
+      "avgR": -0.1058,
+      "returnPct": -1.649,
       "maxDD": 6.787
     },
     {
@@ -325,10 +325,10 @@
         "volMult": 1.2,
         "rr": 1.5
       },
-      "trades": 248,
-      "winRate": 0.3387,
-      "avgR": -0.1518,
-      "returnPct": -7.294,
+      "trades": 270,
+      "winRate": 0.3481,
+      "avgR": -0.141,
+      "returnPct": -7.707,
       "maxDD": 8.597
     },
     {
@@ -338,10 +338,10 @@
         "volMult": 1.2,
         "rr": 2
       },
-      "trades": 225,
-      "winRate": 0.2533,
-      "avgR": -0.2962,
-      "returnPct": -11.237,
+      "trades": 242,
+      "winRate": 0.2645,
+      "avgR": -0.2623,
+      "returnPct": -11.12,
       "maxDD": 11.79
     },
     {
@@ -351,10 +351,10 @@
         "volMult": 1.2,
         "rr": 3
       },
-      "trades": 208,
-      "winRate": 0.2356,
-      "avgR": -0.1193,
-      "returnPct": -6.767,
+      "trades": 220,
+      "winRate": 0.2455,
+      "avgR": -0.0769,
+      "returnPct": -5.952,
       "maxDD": 7.746
     },
     {
@@ -364,10 +364,10 @@
         "volMult": 1.8,
         "rr": 1.5
       },
-      "trades": 221,
-      "winRate": 0.3484,
-      "avgR": -0.111,
-      "returnPct": -7.718,
+      "trades": 232,
+      "winRate": 0.3491,
+      "avgR": -0.11,
+      "returnPct": -7.641,
       "maxDD": 7.827
     },
     {
@@ -377,11 +377,11 @@
         "volMult": 1.8,
         "rr": 2
       },
-      "trades": 199,
-      "winRate": 0.2663,
-      "avgR": -0.2728,
-      "returnPct": -10.413,
-      "maxDD": 10.413
+      "trades": 210,
+      "winRate": 0.2619,
+      "avgR": -0.3096,
+      "returnPct": -10.846,
+      "maxDD": 10.846
     },
     {
       "params": {
@@ -390,11 +390,11 @@
         "volMult": 1.8,
         "rr": 3
       },
-      "trades": 187,
-      "winRate": 0.1979,
-      "avgR": -0.2594,
-      "returnPct": -9.501,
-      "maxDD": 9.501
+      "trades": 198,
+      "winRate": 0.1919,
+      "avgR": -0.3093,
+      "returnPct": -10.522,
+      "maxDD": 10.522
     },
     {
       "params": {
@@ -403,10 +403,10 @@
         "volMult": 0,
         "rr": 1.5
       },
-      "trades": 218,
-      "winRate": 0.3991,
-      "avgR": 0.0495,
-      "returnPct": -1.513,
+      "trades": 226,
+      "winRate": 0.4027,
+      "avgR": 0.0565,
+      "returnPct": -0.466,
       "maxDD": 4.35
     },
     {
@@ -416,10 +416,10 @@
         "volMult": 0,
         "rr": 2
       },
-      "trades": 184,
-      "winRate": 0.3424,
-      "avgR": 0.0393,
-      "returnPct": -3.99,
+      "trades": 192,
+      "winRate": 0.349,
+      "avgR": 0.0585,
+      "returnPct": -2.152,
       "maxDD": 5.558
     },
     {
@@ -429,10 +429,10 @@
         "volMult": 0,
         "rr": 3
       },
-      "trades": 172,
-      "winRate": 0.2558,
-      "avgR": -0.0061,
-      "returnPct": -3.654,
+      "trades": 179,
+      "winRate": 0.2682,
+      "avgR": 0.0473,
+      "returnPct": -0.022,
       "maxDD": 5.933
     },
     {
@@ -442,10 +442,10 @@
         "volMult": 1.2,
         "rr": 1.5
       },
-      "trades": 227,
-      "winRate": 0.326,
-      "avgR": -0.2202,
-      "returnPct": -7.815,
+      "trades": 237,
+      "winRate": 0.3376,
+      "avgR": -0.1861,
+      "returnPct": -6.905,
       "maxDD": 7.964
     },
     {
@@ -455,10 +455,10 @@
         "volMult": 1.2,
         "rr": 2
       },
-      "trades": 202,
-      "winRate": 0.2772,
-      "avgR": -0.1892,
-      "returnPct": -7.818,
+      "trades": 211,
+      "winRate": 0.2891,
+      "avgR": -0.1527,
+      "returnPct": -6.672,
       "maxDD": 8.711
     },
     {
@@ -468,10 +468,10 @@
         "volMult": 1.2,
         "rr": 3
       },
-      "trades": 189,
-      "winRate": 0.2222,
-      "avgR": -0.1789,
-      "returnPct": -6.978,
+      "trades": 198,
+      "winRate": 0.2273,
+      "avgR": -0.1556,
+      "returnPct": -6.172,
       "maxDD": 7.615
     },
     {
@@ -481,11 +481,11 @@
         "volMult": 1.8,
         "rr": 1.5
       },
-      "trades": 213,
-      "winRate": 0.3568,
-      "avgR": -0.1537,
-      "returnPct": -8.974,
-      "maxDD": 9.043
+      "trades": 224,
+      "winRate": 0.3527,
+      "avgR": -0.1607,
+      "returnPct": -9.088,
+      "maxDD": 9.088
     },
     {
       "params": {
@@ -494,11 +494,11 @@
         "volMult": 1.8,
         "rr": 2
       },
-      "trades": 201,
-      "winRate": 0.2786,
-      "avgR": -0.2198,
-      "returnPct": -10.275,
-      "maxDD": 10.443
+      "trades": 210,
+      "winRate": 0.2667,
+      "avgR": -0.2829,
+      "returnPct": -11.661,
+      "maxDD": 11.661
     },
     {
       "params": {
@@ -507,11 +507,11 @@
         "volMult": 1.8,
         "rr": 3
       },
-      "trades": 183,
-      "winRate": 0.1967,
-      "avgR": -0.2992,
-      "returnPct": -10.967,
-      "maxDD": 10.967
+      "trades": 192,
+      "winRate": 0.1875,
+      "avgR": -0.3646,
+      "returnPct": -12.295,
+      "maxDD": 12.295
     },
     {
       "params": {
@@ -520,10 +520,10 @@
         "volMult": 0,
         "rr": 1.5
       },
-      "trades": 209,
-      "winRate": 0.3684,
-      "avgR": -0.0673,
-      "returnPct": -4.873,
+      "trades": 217,
+      "winRate": 0.3733,
+      "avgR": -0.0556,
+      "returnPct": -3.839,
       "maxDD": 6.615
     },
     {
@@ -533,10 +533,10 @@
         "volMult": 0,
         "rr": 2
       },
-      "trades": 187,
-      "winRate": 0.3476,
-      "avgR": 0.0713,
-      "returnPct": -4.043,
+      "trades": 195,
+      "winRate": 0.3538,
+      "avgR": 0.0889,
+      "returnPct": -2.206,
       "maxDD": 5.765
     },
     {
@@ -546,10 +546,10 @@
         "volMult": 0,
         "rr": 3
       },
-      "trades": 175,
-      "winRate": 0.24,
-      "avgR": -0.0889,
-      "returnPct": -5.813,
+      "trades": 182,
+      "winRate": 0.2527,
+      "avgR": -0.0332,
+      "returnPct": -2.278,
       "maxDD": 8.718
     },
     {
@@ -559,10 +559,10 @@
         "volMult": 1.2,
         "rr": 1.5
       },
-      "trades": 226,
-      "winRate": 0.3274,
-      "avgR": -0.1962,
-      "returnPct": -6.946,
+      "trades": 235,
+      "winRate": 0.3404,
+      "avgR": -0.1593,
+      "returnPct": -5.959,
       "maxDD": 7.364
     },
     {
@@ -572,10 +572,10 @@
         "volMult": 1.2,
         "rr": 2
       },
-      "trades": 205,
-      "winRate": 0.2878,
-      "avgR": -0.1635,
-      "returnPct": -7.614,
+      "trades": 213,
+      "winRate": 0.3005,
+      "avgR": -0.1245,
+      "returnPct": -6.391,
       "maxDD": 8.844
     },
     {
@@ -585,10 +585,10 @@
         "volMult": 1.2,
         "rr": 3
       },
-      "trades": 185,
-      "winRate": 0.2324,
-      "avgR": -0.1656,
-      "returnPct": -7.806,
+      "trades": 193,
+      "winRate": 0.2383,
+      "avgR": -0.138,
+      "returnPct": -6.923,
       "maxDD": 8.542
     },
     {
@@ -598,11 +598,11 @@
         "volMult": 1.8,
         "rr": 1.5
       },
-      "trades": 204,
-      "winRate": 0.3578,
-      "avgR": -0.1763,
-      "returnPct": -9.56,
-      "maxDD": 9.56
+      "trades": 214,
+      "winRate": 0.3551,
+      "avgR": -0.1785,
+      "returnPct": -9.606,
+      "maxDD": 9.606
     },
     {
       "params": {
@@ -611,11 +611,11 @@
         "volMult": 1.8,
         "rr": 2
       },
-      "trades": 191,
-      "winRate": 0.3037,
-      "avgR": -0.1351,
-      "returnPct": -8.142,
-      "maxDD": 8.404
+      "trades": 199,
+      "winRate": 0.2915,
+      "avgR": -0.2012,
+      "returnPct": -9.49,
+      "maxDD": 9.49
     },
     {
       "params": {
@@ -624,11 +624,11 @@
         "volMult": 1.8,
         "rr": 3
       },
-      "trades": 175,
-      "winRate": 0.2171,
-      "avgR": -0.2313,
-      "returnPct": -9.342,
-      "maxDD": 9.39
+      "trades": 183,
+      "winRate": 0.2077,
+      "avgR": -0.299,
+      "returnPct": -10.687,
+      "maxDD": 10.687
     },
     {
       "params": {
@@ -637,10 +637,10 @@
         "volMult": 0,
         "rr": 1.5
       },
-      "trades": 237,
-      "winRate": 0.384,
-      "avgR": 0.008,
-      "returnPct": 1.591,
+      "trades": 247,
+      "winRate": 0.3887,
+      "avgR": 0.019,
+      "returnPct": 2.987,
       "maxDD": 5.518
     },
     {
@@ -650,10 +650,10 @@
         "volMult": 0,
         "rr": 2
       },
-      "trades": 199,
-      "winRate": 0.3467,
-      "avgR": 0.0526,
-      "returnPct": 1.068,
+      "trades": 209,
+      "winRate": 0.3493,
+      "avgR": 0.0597,
+      "returnPct": 2.519,
       "maxDD": 6.338
     },
     {
@@ -663,10 +663,10 @@
         "volMult": 0,
         "rr": 3
       },
-      "trades": 181,
-      "winRate": 0.2431,
-      "avgR": -0.0557,
-      "returnPct": -3.154,
+      "trades": 191,
+      "winRate": 0.2513,
+      "avgR": -0.0325,
+      "returnPct": -0.181,
       "maxDD": 9.087
     },
     {
@@ -676,10 +676,10 @@
         "volMult": 1.2,
         "rr": 1.5
       },
-      "trades": 230,
-      "winRate": 0.3261,
-      "avgR": -0.1737,
-      "returnPct": -8.25,
+      "trades": 239,
+      "winRate": 0.3389,
+      "avgR": -0.1387,
+      "returnPct": -7.189,
       "maxDD": 11.35
     },
     {
@@ -689,10 +689,10 @@
         "volMult": 1.2,
         "rr": 2
       },
-      "trades": 213,
-      "winRate": 0.277,
-      "avgR": -0.1782,
-      "returnPct": -8.221,
+      "trades": 221,
+      "winRate": 0.2896,
+      "avgR": -0.1401,
+      "returnPct": -6.997,
       "maxDD": 11.597
     },
     {
@@ -702,10 +702,10 @@
         "volMult": 1.2,
         "rr": 3
       },
-      "trades": 187,
-      "winRate": 0.2299,
-      "avgR": -0.1796,
-      "returnPct": -8.671,
+      "trades": 195,
+      "winRate": 0.2359,
+      "avgR": -0.1517,
+      "returnPct": -7.8,
       "maxDD": 10.52
     },
     {
@@ -715,10 +715,10 @@
         "volMult": 1.8,
         "rr": 1.5
       },
-      "trades": 191,
-      "winRate": 0.3613,
-      "avgR": -0.1079,
-      "returnPct": -6.879,
+      "trades": 199,
+      "winRate": 0.3668,
+      "avgR": -0.092,
+      "returnPct": -6.682,
       "maxDD": 7.87
     },
     {
@@ -728,11 +728,11 @@
         "volMult": 1.8,
         "rr": 2
       },
-      "trades": 180,
-      "winRate": 0.3056,
-      "avgR": -0.1145,
-      "returnPct": -6.558,
-      "maxDD": 6.994
+      "trades": 187,
+      "winRate": 0.2941,
+      "avgR": -0.181,
+      "returnPct": -7.842,
+      "maxDD": 8.147
     },
     {
       "params": {
@@ -741,11 +741,11 @@
         "volMult": 1.8,
         "rr": 3
       },
-      "trades": 165,
-      "winRate": 0.2242,
-      "avgR": -0.1861,
-      "returnPct": -7.059,
-      "maxDD": 7.525
+      "trades": 172,
+      "winRate": 0.2151,
+      "avgR": -0.2555,
+      "returnPct": -8.341,
+      "maxDD": 8.791
     },
     {
       "params": {
@@ -754,10 +754,10 @@
         "volMult": 0,
         "rr": 1.5
       },
-      "trades": 217,
-      "winRate": 0.3594,
-      "avgR": -0.0695,
-      "returnPct": -2.826,
+      "trades": 226,
+      "winRate": 0.3673,
+      "avgR": -0.0462,
+      "returnPct": -1.394,
       "maxDD": 7.923
     },
     {
@@ -767,10 +767,10 @@
         "volMult": 0,
         "rr": 2
       },
-      "trades": 199,
-      "winRate": 0.3266,
-      "avgR": -0.0024,
-      "returnPct": -2.951,
+      "trades": 210,
+      "winRate": 0.3286,
+      "avgR": 0.0098,
+      "returnPct": -1.773,
       "maxDD": 7.447
     },
     {
@@ -780,10 +780,10 @@
         "volMult": 0,
         "rr": 3
       },
-      "trades": 180,
-      "winRate": 0.2667,
-      "avgR": 0.0271,
-      "returnPct": 0.197,
+      "trades": 190,
+      "winRate": 0.2684,
+      "avgR": 0.0447,
+      "returnPct": 1.711,
       "maxDD": 5.586
     },
     {
@@ -793,11 +793,11 @@
         "volMult": 1.2,
         "rr": 1.5
       },
-      "trades": 214,
-      "winRate": 0.3224,
-      "avgR": -0.2159,
-      "returnPct": -9.065,
-      "maxDD": 9.823
+      "trades": 224,
+      "winRate": 0.317,
+      "avgR": -0.2286,
+      "returnPct": -9.77,
+      "maxDD": 10.379
     },
     {
       "params": {
@@ -806,11 +806,11 @@
         "volMult": 1.2,
         "rr": 2
       },
-      "trades": 198,
-      "winRate": 0.2929,
-      "avgR": -0.09,
-      "returnPct": -6.665,
-      "maxDD": 7.452
+      "trades": 208,
+      "winRate": 0.2885,
+      "avgR": -0.1049,
+      "returnPct": -7.449,
+      "maxDD": 7.714
     },
     {
       "params": {
@@ -819,10 +819,10 @@
         "volMult": 1.2,
         "rr": 3
       },
-      "trades": 186,
-      "winRate": 0.2151,
-      "avgR": -0.2374,
-      "returnPct": -8.133,
+      "trades": 195,
+      "winRate": 0.2051,
+      "avgR": -0.2726,
+      "returnPct": -9.1,
       "maxDD": 9.435
     },
     {
@@ -832,11 +832,11 @@
         "volMult": 1.8,
         "rr": 1.5
       },
-      "trades": 176,
-      "winRate": 0.3636,
-      "avgR": -0.0442,
-      "returnPct": -6.067,
-      "maxDD": 7.768
+      "trades": 185,
+      "winRate": 0.3622,
+      "avgR": -0.0502,
+      "returnPct": -6.28,
+      "maxDD": 7.977
     },
     {
       "params": {
@@ -845,11 +845,11 @@
         "volMult": 1.8,
         "rr": 2
       },
-      "trades": 171,
-      "winRate": 0.3158,
-      "avgR": 0.0035,
-      "returnPct": -5.108,
-      "maxDD": 6.832
+      "trades": 179,
+      "winRate": 0.3128,
+      "avgR": -0.0078,
+      "returnPct": -5.283,
+      "maxDD": 7.005
     },
     {
       "params": {
@@ -858,11 +858,11 @@
         "volMult": 1.8,
         "rr": 3
       },
-      "trades": 149,
-      "winRate": 0.2148,
-      "avgR": -0.1341,
-      "returnPct": -6.206,
-      "maxDD": 7.616
+      "trades": 157,
+      "winRate": 0.2102,
+      "avgR": -0.1528,
+      "returnPct": -6.524,
+      "maxDD": 7.681
     },
     {
       "params": {
@@ -871,10 +871,10 @@
         "volMult": 0,
         "rr": 1.5
       },
-      "trades": 218,
-      "winRate": 0.3716,
-      "avgR": -0.0493,
-      "returnPct": -2.925,
+      "trades": 228,
+      "winRate": 0.3728,
+      "avgR": -0.0422,
+      "returnPct": -1.942,
       "maxDD": 7.529
     },
     {
@@ -884,10 +884,10 @@
         "volMult": 0,
         "rr": 2
       },
-      "trades": 205,
-      "winRate": 0.322,
-      "avgR": -0.0557,
-      "returnPct": -4.625,
+      "trades": 216,
+      "winRate": 0.3241,
+      "avgR": -0.0411,
+      "returnPct": -3.588,
       "maxDD": 7.149
     },
     {
@@ -897,10 +897,10 @@
         "volMult": 0,
         "rr": 3
       },
-      "trades": 177,
-      "winRate": 0.2768,
-      "avgR": 0.0787,
-      "returnPct": -1.102,
+      "trades": 187,
+      "winRate": 0.2781,
+      "avgR": 0.0852,
+      "returnPct": 0.17,
       "maxDD": 5.632
     },
     {
@@ -910,11 +910,11 @@
         "volMult": 1.2,
         "rr": 1.5
       },
-      "trades": 218,
-      "winRate": 0.3349,
-      "avgR": -0.1791,
-      "returnPct": -8.239,
-      "maxDD": 9.345
+      "trades": 228,
+      "winRate": 0.3289,
+      "avgR": -0.1932,
+      "returnPct": -8.928,
+      "maxDD": 9.543
     },
     {
       "params": {
@@ -923,11 +923,11 @@
         "volMult": 1.2,
         "rr": 2
       },
-      "trades": 201,
-      "winRate": 0.2935,
-      "avgR": -0.0713,
-      "returnPct": -6.059,
-      "maxDD": 6.967
+      "trades": 211,
+      "winRate": 0.2844,
+      "avgR": -0.1013,
+      "returnPct": -7.204,
+      "maxDD": 7.47
     },
     {
       "params": {
@@ -936,10 +936,10 @@
         "volMult": 1.2,
         "rr": 3
       },
-      "trades": 190,
-      "winRate": 0.2211,
-      "avgR": -0.2009,
-      "returnPct": -7.283,
+      "trades": 199,
+      "winRate": 0.2111,
+      "avgR": -0.2372,
+      "returnPct": -8.269,
       "maxDD": 9.034
     },
     {
@@ -949,11 +949,11 @@
         "volMult": 1.8,
         "rr": 1.5
       },
-      "trades": 174,
-      "winRate": 0.3793,
-      "avgR": -0.0142,
-      "returnPct": -5.63,
-      "maxDD": 7.362
+      "trades": 183,
+      "winRate": 0.377,
+      "avgR": -0.0217,
+      "returnPct": -5.895,
+      "maxDD": 7.599
     },
     {
       "params": {
@@ -962,11 +962,11 @@
         "volMult": 1.8,
         "rr": 2
       },
-      "trades": 167,
-      "winRate": 0.3234,
-      "avgR": -0.003,
-      "returnPct": -4.908,
-      "maxDD": 6.779
+      "trades": 175,
+      "winRate": 0.3143,
+      "avgR": -0.0314,
+      "returnPct": -5.351,
+      "maxDD": 7.07
     },
     {
       "params": {
@@ -975,10 +975,10 @@
         "volMult": 1.8,
         "rr": 3
       },
-      "trades": 148,
-      "winRate": 0.2297,
-      "avgR": -0.0927,
-      "returnPct": -5.622,
+      "trades": 156,
+      "winRate": 0.2244,
+      "avgR": -0.1136,
+      "returnPct": -5.866,
       "maxDD": 7.452
     },
     {
@@ -988,10 +988,10 @@
         "volMult": 0,
         "rr": 1.5
       },
-      "trades": 201,
-      "winRate": 0.3831,
-      "avgR": -0.0065,
-      "returnPct": -1.274,
+      "trades": 211,
+      "winRate": 0.3839,
+      "avgR": -0.0008,
+      "returnPct": -0.365,
       "maxDD": 6.715
     },
     {
@@ -1001,10 +1001,10 @@
         "volMult": 0,
         "rr": 2
       },
-      "trades": 194,
-      "winRate": 0.3299,
-      "avgR": 0.0419,
-      "returnPct": -2.799,
+      "trades": 205,
+      "winRate": 0.3317,
+      "avgR": 0.0476,
+      "returnPct": -2.04,
       "maxDD": 6.698
     },
     {
@@ -1014,10 +1014,10 @@
         "volMult": 0,
         "rr": 3
       },
-      "trades": 172,
-      "winRate": 0.2849,
-      "avgR": 0.1621,
-      "returnPct": 1.714,
+      "trades": 182,
+      "winRate": 0.2857,
+      "avgR": 0.1642,
+      "returnPct": 3.053,
       "maxDD": 4.527
     },
     {
@@ -1027,11 +1027,11 @@
         "volMult": 1.2,
         "rr": 1.5
       },
-      "trades": 205,
-      "winRate": 0.3415,
-      "avgR": -0.1843,
-      "returnPct": -8.87,
-      "maxDD": 10.113
+      "trades": 214,
+      "winRate": 0.3364,
+      "avgR": -0.1952,
+      "returnPct": -9.521,
+      "maxDD": 10.134
     },
     {
       "params": {
@@ -1040,11 +1040,11 @@
         "volMult": 1.2,
         "rr": 2
       },
-      "trades": 190,
-      "winRate": 0.2947,
-      "avgR": -0.1513,
-      "returnPct": -6.863,
-      "maxDD": 7.591
+      "trades": 199,
+      "winRate": 0.2864,
+      "avgR": -0.1747,
+      "returnPct": -7.956,
+      "maxDD": 8.283
     },
     {
       "params": {
@@ -1053,10 +1053,10 @@
         "volMult": 1.2,
         "rr": 3
       },
-      "trades": 176,
-      "winRate": 0.2443,
-      "avgR": -0.1193,
-      "returnPct": -5.064,
+      "trades": 184,
+      "winRate": 0.2337,
+      "avgR": -0.1577,
+      "returnPct": -6.06,
       "maxDD": 7.11
     },
     {
@@ -1066,10 +1066,10 @@
         "volMult": 1.8,
         "rr": 1.5
       },
-      "trades": 158,
-      "winRate": 0.4177,
-      "avgR": 0.2201,
-      "returnPct": -0.709,
+      "trades": 165,
+      "winRate": 0.4121,
+      "avgR": 0.1987,
+      "returnPct": -0.95,
       "maxDD": 5.28
     },
     {
@@ -1079,10 +1079,10 @@
         "volMult": 1.8,
         "rr": 2
       },
-      "trades": 150,
-      "winRate": 0.3867,
-      "avgR": 0.293,
-      "returnPct": 1.536,
+      "trades": 157,
+      "winRate": 0.3758,
+      "avgR": 0.2545,
+      "returnPct": 1.225,
       "maxDD": 3.4
     },
     {
@@ -1092,10 +1092,10 @@
         "volMult": 1.8,
         "rr": 3
       },
-      "trades": 139,
-      "winRate": 0.2878,
-      "avgR": 0.2288,
-      "returnPct": 0.569,
+      "trades": 146,
+      "winRate": 0.2808,
+      "avgR": 0.1973,
+      "returnPct": 0.465,
       "maxDD": 4.711
     }
   ],
@@ -1109,8 +1109,8 @@
     },
     "outSample": {
       "from": "2026-09-21",
-      "to": "2026-11-30",
-      "weeks": 11
+      "to": "2026-12-07",
+      "weeks": 12
     },
     "chosen": {
       "params": {
@@ -1127,10 +1127,10 @@
         "maxDD": 1.114
       },
       "outSample": {
-        "trades": 137,
-        "winRate": 0.3504,
-        "avgR": -0.162,
-        "returnPct": -4.128,
+        "trades": 147,
+        "winRate": 0.3605,
+        "avgR": -0.132,
+        "returnPct": -2.819,
         "maxDD": 4.907
       }
     },
@@ -1143,10 +1143,10 @@
         "maxDD": 4.387
       },
       "outSample": {
-        "trades": 113,
-        "winRate": 0.3274,
-        "avgR": -0.0055,
-        "returnPct": -3.346,
+        "trades": 121,
+        "winRate": 0.3471,
+        "avgR": 0.0528,
+        "returnPct": -1.992,
         "maxDD": 6.36
       }
     }
