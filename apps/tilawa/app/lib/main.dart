@@ -101,10 +101,20 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
 
   // ── الملف الصوتي والتعرف ──
   Future<void> pickAudio() async {
-    final path = (await FilePicker.pickFile(type: FileType.any))?.path;
-    if (path == null) return;
+    await player.pause();
+    final f = await FilePicker.pickFile(type: FileType.any);
+    if (f == null) return; // ألغى الاختيار
+    final path = f.path;
+    if (path == null) {
+      refresh(() => status = 'تعذر الوصول إلى الملف. اختره من تطبيق «الملفات» بدل التطبيق الذي اخترته منه.');
+      return;
+    }
+    // مشروع جديد: ما كان قبله يُلغى، حتى لو علِقت عملية سابقة
+    m.tapIndex = null;
+    m.select(null);
     refresh(() {
       busy = true;
+      progress = null;
       status = 'قراءة الملف…';
     });
     try {
@@ -117,7 +127,8 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
       refresh(() => status = '');
       await autoSync();
     } catch (e) {
-      refresh(() => status = 'تعذرت قراءة الملف الصوتي.');
+      final msg = '$e';
+      refresh(() => status = 'تعذرت قراءة الملف (${f.name}): ${msg.length > 160 ? msg.substring(0, 160) : msg}');
     } finally {
       refresh(() => busy = false);
     }
@@ -140,7 +151,8 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
           progress = k / blocks.length;
         });
         final s = (units[blocks[k].$1][0] * sr).floor(), e = (units[blocks[k].$2][1] * sr).ceil();
-        texts.add(await asr!.transcribe(Float32List.sublistView(a, s, e.clamp(s, a.length))));
+        // مهلة لكل كتلة: إن علِق التعرف لا يبقى التطبيق مشغولاً إلى الأبد
+        texts.add(await asr!.transcribe(Float32List.sublistView(a, s, e.clamp(s, a.length))).timeout(const Duration(seconds: 90)));
       }
       final r = finishSync(q, units, blocks, texts);
       if (r == null) {
@@ -154,7 +166,8 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
       refresh(() => status = 'سورة ${q.names[r.surah - 1]}، الآيات $from–$to');
       Future.delayed(const Duration(seconds: 4), () => refresh(() => status = ''));
     } catch (e) {
-      refresh(() => status = 'تعذر التعرف: $e');
+      asr = null; // يُعاد تشغيل التعرف من جديد في المرة القادمة
+      refresh(() => status = e is TimeoutException ? 'توقف التعرف لأنه تأخر كثيراً. جرّب «تعرّف تلقائي» مرة أخرى.' : 'تعذر التعرف: $e');
     } finally {
       refresh(() {
         busy = false;
@@ -352,7 +365,7 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
             const SizedBox(height: 24),
             FilledButton.icon(
               style: FilledButton.styleFrom(backgroundColor: accent, foregroundColor: Colors.black),
-              onPressed: busy || quran == null ? null : pickAudio,
+              onPressed: quran == null ? null : pickAudio,
               icon: const Icon(Icons.add),
               label: const Text('مشروع جديد: اختر التلاوة'),
             ),
@@ -387,7 +400,7 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
   Widget _topBar() => Padding(
         padding: const EdgeInsets.fromLTRB(8, 6, 8, 4),
         child: Row(children: [
-          IconButton(icon: const Icon(Icons.close), tooltip: 'مشروع جديد', onPressed: busy ? null : pickAudio),
+          IconButton(icon: const Icon(Icons.add_box_outlined), tooltip: 'مشروع جديد', onPressed: pickAudio),
           const Spacer(),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
