@@ -223,3 +223,23 @@ Set<String> errorReasons(Object? body) {
         if (e is Map && e['reason'] is String) e['reason'] as String,
   };
 }
+
+/// قناة المقطع كما يردّها videos.list?part=snippet.
+typedef VideoChannel = ({String channelId, String title});
+
+/// videos.list?part=snippet → قناة كل مقطع (للرئيسية «لأنك استمعت»).
+Map<String, VideoChannel> parseVideoChannels(Json body) {
+  final out = <String, VideoChannel>{};
+  for (final item in itemsOf(body)) {
+    final id = _str(item, ['id']);
+    final channel = _str(item, ['snippet', 'channelId']);
+    if (id == null || channel == null) continue;
+    out[id] = (channelId: channel, title: unescapeHtml(_str(item, ['snippet', 'channelTitle']) ?? ''));
+  }
+  return out;
+}
+
+/// قائمة رفع القناة من معرّفها دون طلب: `UC…` ← `UU…` (قاعدة موثّقة ومستقرة).
+/// null لمعرّف لا يبدأ بـ`UC`.
+String? uploadsPlaylistOf(String channelId) =>
+    channelId.length > 2 && channelId.startsWith('UC') ? 'UU${channelId.substring(2)}' : null;

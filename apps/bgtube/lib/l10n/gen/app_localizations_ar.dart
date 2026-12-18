@@ -690,4 +690,84 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get errorPlaylistMix =>
       'قوائم المزيج (Mix) يولّدها يوتيوب ولا تتيحها واجهته الرسمية. الصق رابط فيديو منها.';
+
+  @override
+  String get homeTabSuggested => 'مقترحة';
+
+  @override
+  String get homeTabSubscriptions => 'اشتراكاتي';
+
+  @override
+  String homeTabCurrentSemantics(String tab, int index, int total) {
+    return 'الوجه الحالي: $tab، الخيار $index من $total';
+  }
+
+  @override
+  String homeTabOtherSemantics(String tab, int index, int total) {
+    return '$tab، الخيار $index من $total';
+  }
+
+  @override
+  String get homeTabsLabel => 'وجه الرئيسية';
+
+  @override
+  String get suggestedDisclaimer =>
+      'مقاطع رائجة في منطقتك واقتراحات من سجلّك ومفضلتك على الجهاز، وليست توصيات حسابك الشخصية في يوتيوب.';
+
+  @override
+  String get suggestedInfoTooltip => 'عن المقترحة';
+
+  @override
+  String get suggestedInfoBody =>
+      '«مقترحة» مقاطع الأكثر رواجاً في منطقتك على يوتيوب، مضافاً إليها اقتراحات من قنوات استمعت إليها وحفظتها في سجلّك ومفضلتك على هذا الجهاز. الواجهة الرسمية ليوتيوب لا تتيح الصفحة الرئيسية المخصّصة لحسابك ولا «التالي» الرسمي، فهذه ليست توصيات حسابك الشخصية.';
+
+  @override
+  String suggestedUpdatedAt(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat.jm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return 'آخر تحديث $timeString';
+  }
+
+  @override
+  String get suggestedPickedTitle => 'مختارة من يوتيوب';
+
+  @override
+  String suggestedBecauseTitle(String channel) {
+    return 'لأنك استمعت إلى $channel';
+  }
+
+  @override
+  String suggestedSectionCount(String title, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مقطع',
+      many: '$count مقطعاً',
+      few: '$count مقاطع',
+      two: 'مقطعان',
+      one: 'مقطع واحد',
+      zero: 'لا مقاطع',
+    );
+    return '$title، $_temp0';
+  }
+
+  @override
+  String get suggestedEmpty =>
+      'لا مقاطع رائجة لمنطقتك الآن. اسحب للتحديث لاحقاً';
+
+  @override
+  String get suggestedGuestPrompt => 'سجّل الدخول لرؤية المقترحات';
+
+  @override
+  String get suggestedQuotaExceeded => 'انتهت حصة المقترحات اليوم. تتجدد غداً';
+
+  @override
+  String get suggestedOpenSubscriptions => 'افتح اشتراكاتي';
+
+  @override
+  String get suggestedNoConnection => 'لا يوجد اتصال بالإنترنت';
+
+  @override
+  String get suggestedBecauseGeneric => 'لأنك استمعت';
 }

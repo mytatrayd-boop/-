@@ -368,5 +368,74 @@
     }
   },
   "errorPlaylistWatchLater": "قائمة «المشاهدة لاحقاً» وسجل يوتيوب لا تتيحهما واجهة يوتيوب الرسمية. الصق رابط فيديو أو قائمة عادية.",
-  "errorPlaylistMix": "قوائم المزيج (Mix) يولّدها يوتيوب ولا تتيحها واجهته الرسمية. الصق رابط فيديو منها."
+  "errorPlaylistMix": "قوائم المزيج (Mix) يولّدها يوتيوب ولا تتيحها واجهته الرسمية. الصق رابط فيديو منها.",
+  "homeTabSuggested": "مقترحة",
+  "homeTabSubscriptions": "اشتراكاتي",
+  "homeTabCurrentSemantics": "الوجه الحالي: {tab}، الخيار {index} من {total}",
+  "@homeTabCurrentSemantics": {
+    "placeholders": {
+      "tab": {
+        "type": "String"
+      },
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "homeTabOtherSemantics": "{tab}، الخيار {index} من {total}",
+  "@homeTabOtherSemantics": {
+    "placeholders": {
+      "tab": {
+        "type": "String"
+      },
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "homeTabsLabel": "وجه الرئيسية",
+  "suggestedDisclaimer": "مقاطع رائجة في منطقتك واقتراحات من سجلّك ومفضلتك على الجهاز، وليست توصيات حسابك الشخصية في يوتيوب.",
+  "suggestedInfoTooltip": "عن المقترحة",
+  "suggestedInfoBody": "«مقترحة» مقاطع الأكثر رواجاً في منطقتك على يوتيوب، مضافاً إليها اقتراحات من قنوات استمعت إليها وحفظتها في سجلّك ومفضلتك على هذا الجهاز. الواجهة الرسمية ليوتيوب لا تتيح الصفحة الرئيسية المخصّصة لحسابك ولا «التالي» الرسمي، فهذه ليست توصيات حسابك الشخصية.",
+  "suggestedUpdatedAt": "آخر تحديث {time}",
+  "@suggestedUpdatedAt": {
+    "placeholders": {
+      "time": {
+        "type": "DateTime",
+        "format": "jm"
+      }
+    }
+  },
+  "suggestedPickedTitle": "مختارة من يوتيوب",
+  "suggestedBecauseTitle": "لأنك استمعت إلى {channel}",
+  "@suggestedBecauseTitle": {
+    "placeholders": {
+      "channel": {
+        "type": "String"
+      }
+    }
+  },
+  "suggestedSectionCount": "{title}، {count, plural, =0{لا مقاطع} =1{مقطع واحد} =2{مقطعان} few{{count} مقاطع} many{{count} مقطعاً} other{{count} مقطع}}",
+  "@suggestedSectionCount": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "suggestedEmpty": "لا مقاطع رائجة لمنطقتك الآن. اسحب للتحديث لاحقاً",
+  "suggestedGuestPrompt": "سجّل الدخول لرؤية المقترحات",
+  "suggestedQuotaExceeded": "انتهت حصة المقترحات اليوم. تتجدد غداً",
+  "suggestedOpenSubscriptions": "افتح اشتراكاتي",
+  "suggestedNoConnection": "لا يوجد اتصال بالإنترنت",
+  "suggestedBecauseGeneric": "لأنك استمعت"
 }

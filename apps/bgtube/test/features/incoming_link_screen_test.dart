@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:bgtube/domain/ports/home_tab_store.dart';
 import 'package:bgtube/app.dart';
 import 'package:bgtube/core/providers.dart';
 import 'package:bgtube/domain/ports/incoming_link_source.dart';
@@ -30,6 +31,7 @@ Future<void> pumpWith(WidgetTester t, FakeController c, FakeSource s) async {
     overrides: [
       playbackControllerProvider.overrideWithValue(c),
       incomingLinkSourceProvider.overrideWithValue(s),
+      initialHomeTabProvider.overrideWithValue(HomeTab.subscriptions),
     ],
     child: const BgtubeApp(locale: Locale('ar')),
   ));
@@ -90,6 +92,7 @@ void main() {
       overrides: [
         playbackControllerProvider.overrideWithValue(c),
         incomingLinkSourceProvider.overrideWithValue(s),
+        initialHomeTabProvider.overrideWithValue(HomeTab.subscriptions),
       ],
       child: const BgtubeApp(locale: Locale('en')),
     ));

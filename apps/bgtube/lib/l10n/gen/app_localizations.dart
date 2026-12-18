@@ -1081,6 +1081,114 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'قوائم المزيج (Mix) يولّدها يوتيوب ولا تتيحها واجهته الرسمية. الصق رابط فيديو منها.'**
   String get errorPlaylistMix;
+
+  /// No description provided for @homeTabSuggested.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقترحة'**
+  String get homeTabSuggested;
+
+  /// No description provided for @homeTabSubscriptions.
+  ///
+  /// In ar, this message translates to:
+  /// **'اشتراكاتي'**
+  String get homeTabSubscriptions;
+
+  /// No description provided for @homeTabCurrentSemantics.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوجه الحالي: {tab}، الخيار {index} من {total}'**
+  String homeTabCurrentSemantics(String tab, int index, int total);
+
+  /// No description provided for @homeTabOtherSemantics.
+  ///
+  /// In ar, this message translates to:
+  /// **'{tab}، الخيار {index} من {total}'**
+  String homeTabOtherSemantics(String tab, int index, int total);
+
+  /// No description provided for @homeTabsLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'وجه الرئيسية'**
+  String get homeTabsLabel;
+
+  /// No description provided for @suggestedDisclaimer.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقاطع رائجة في منطقتك واقتراحات من سجلّك ومفضلتك على الجهاز، وليست توصيات حسابك الشخصية في يوتيوب.'**
+  String get suggestedDisclaimer;
+
+  /// No description provided for @suggestedInfoTooltip.
+  ///
+  /// In ar, this message translates to:
+  /// **'عن المقترحة'**
+  String get suggestedInfoTooltip;
+
+  /// No description provided for @suggestedInfoBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'«مقترحة» مقاطع الأكثر رواجاً في منطقتك على يوتيوب، مضافاً إليها اقتراحات من قنوات استمعت إليها وحفظتها في سجلّك ومفضلتك على هذا الجهاز. الواجهة الرسمية ليوتيوب لا تتيح الصفحة الرئيسية المخصّصة لحسابك ولا «التالي» الرسمي، فهذه ليست توصيات حسابك الشخصية.'**
+  String get suggestedInfoBody;
+
+  /// No description provided for @suggestedUpdatedAt.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر تحديث {time}'**
+  String suggestedUpdatedAt(DateTime time);
+
+  /// No description provided for @suggestedPickedTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مختارة من يوتيوب'**
+  String get suggestedPickedTitle;
+
+  /// No description provided for @suggestedBecauseTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لأنك استمعت إلى {channel}'**
+  String suggestedBecauseTitle(String channel);
+
+  /// No description provided for @suggestedSectionCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{title}، {count, plural, =0{لا مقاطع} =1{مقطع واحد} =2{مقطعان} few{{count} مقاطع} many{{count} مقطعاً} other{{count} مقطع}}'**
+  String suggestedSectionCount(String title, int count);
+
+  /// No description provided for @suggestedEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا مقاطع رائجة لمنطقتك الآن. اسحب للتحديث لاحقاً'**
+  String get suggestedEmpty;
+
+  /// No description provided for @suggestedGuestPrompt.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل الدخول لرؤية المقترحات'**
+  String get suggestedGuestPrompt;
+
+  /// No description provided for @suggestedQuotaExceeded.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتهت حصة المقترحات اليوم. تتجدد غداً'**
+  String get suggestedQuotaExceeded;
+
+  /// No description provided for @suggestedOpenSubscriptions.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتح اشتراكاتي'**
+  String get suggestedOpenSubscriptions;
+
+  /// No description provided for @suggestedNoConnection.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد اتصال بالإنترنت'**
+  String get suggestedNoConnection;
+
+  /// No description provided for @suggestedBecauseGeneric.
+  ///
+  /// In ar, this message translates to:
+  /// **'لأنك استمعت'**
+  String get suggestedBecauseGeneric;
 }
 
 class _AppLocalizationsDelegate

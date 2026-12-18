@@ -20,6 +20,36 @@ abstract final class CacheTtl {
   static const search = Duration(hours: 6);
   static const lists = Duration(minutes: 15);
   static const details = Duration(hours: 24);
+
+  /// الرئيسية «مقترحة» (الميزة 11، D31).
+  static const home = Duration(hours: 6);
+}
+
+/// حدود «مقترحة» (الميزة 11، D31). التكلفة الكاملة بلا كاش:
+/// الرواج ≤ 3 + «لأنك استمعت» ≤ 5 (مقاطع المصدر، ثم رفع كل قناة، ثم المدد) = 8.
+abstract final class HomeLimits {
+  /// تصنيفات الرواج بترتيب الأولوية (معرّفات videoCategoryId): 10 الموسيقى،
+  /// 24 الترفيه، 27 التعليم. حتى 3 طلبات.
+  static const categories = ['10', '24', '27'];
+
+  /// مقاطع كل تصنيف في طلبه الواحد.
+  static const perCategory = 20;
+
+  /// مقاطع الرواج العام (احتياط حين تسقط كل التصنيفات).
+  static const generalChart = 25;
+
+  /// أقصى ما يُعرض في «مختارة من يوتيوب».
+  static const trendingTotal = 50;
+
+  /// أقصى قنوات «لأنك استمعت».
+  static const channels = 3;
+
+  /// مقاطع تُجلب من قائمة رفع كل قناة، وأقصى ما يُعرض منها بعد الاستبعاد.
+  static const fetchPerChannel = 10;
+  static const showPerChannel = 8;
+
+  /// أقصى مقاطع مصدر (السجل ثم المفضلة) في طلب videos.list الواحد.
+  static const seeds = 50;
 }
 
 /// حدود الرئيسية «أحدث فيديوهات اشتراكاتي» (D29).
@@ -248,6 +278,159 @@ class YouTubeDataApi implements YouTubeApi {
     return ApiPage([for (final v in top) _withDuration(v, durations)], stale: stale);
   }
 
+  // ───────────────────────── الرئيسية «مقترحة» (الميزة 11، D31) ─────────────────────────
+
+  @override
+  Future<ApiPage<VideoRef>> trendingForListening({required String regionCode, bool refresh = false}) =>
+      _scoped(() => _trendingImpl(regionCode, refresh: refresh));
+
+  static bool _fatalForSection(AppFailure f) =>
+      f.kind == FailureKind.authExpired ||
+      f.kind == FailureKind.notSignedIn ||
+      f.kind == FailureKind.insufficientPermissions;
+
+  /// لا يغيّر الرواج العام شيئاً: إعادة الطلب ستفشل بالسبب نفسه.
+  static bool _outage(AppFailure f) =>
+      f.kind == FailureKind.network || f.kind == FailureKind.quotaExceeded || f.kind == FailureKind.rateLimited;
+
+  Future<ApiPage<VideoRef>?> _tryChart(String region, String category, bool refresh, List<AppFailure> failures) async {
+    try {
+      return await _chart(region, category, refresh);
+    } on AppFailure catch (f) {
+      if (_fatalForSection(f)) rethrow;
+      // تصنيف غير مدعوم في المنطقة (400) أو نفاد أو انقطاع: يُسقط بصمت.
+      failures.add(f);
+      return null;
+    }
+  }
+
+  Future<ApiPage<VideoRef>> _trendingImpl(String regionCode, {required bool refresh}) async {
+    final region = RegExp(r'^[A-Za-z]{2}$').hasMatch(regionCode) ? regionCode.toUpperCase() : 'SA';
+    final failures = <AppFailure>[];
+    final pages = await Future.wait([
+      for (final c in HomeLimits.categories) _tryChart(region, c, refresh, failures),
+    ]);
+    final seen = <String>{};
+    final merged = <VideoRef>[];
+    var stale = false;
+    DateTime? oldest;
+    for (final p in pages) {
+      if (p == null) continue;
+      stale = stale || p.stale;
+      if (p.fetchedAt != null) oldest = oldest == null ? p.fetchedAt : _older(oldest, p.fetchedAt!);
+      for (final v in p.items) {
+        if (merged.length < HomeLimits.trendingTotal && seen.add(v.videoId)) merged.add(v);
+      }
+    }
+    if (merged.isEmpty) {
+      // كلها فشلت أو فارغة: الرواج العام، إلا إن كان السبب انقطاعاً/حصة لا يغيّره الطلب العام.
+      if (failures.isNotEmpty && failures.every(_outage)) throw failures.first;
+      return _chart(region, null, refresh);
+    }
+    return ApiPage(merged, stale: stale, fetchedAt: oldest);
+  }
+
+  /// `videos.list?chart=mostPopular` بوحدة واحدة. [category] null = الرواج العام.
+  Future<ApiPage<VideoRef>> _chart(String region, String? category, bool refresh) async {
+    final r = await _get(
+      'videos',
+      {
+        'part': 'snippet,contentDetails',
+        'chart': 'mostPopular',
+        'regionCode': region,
+        'videoCategoryId': ?category,
+        'maxResults': '${category == null ? HomeLimits.generalChart : HomeLimits.perCategory}',
+        'fields': 'items(id,snippet(title,channelTitle,thumbnails(default/url,medium/url)),contentDetails/duration)',
+      },
+      cost: QuotaCost.read,
+      ttl: CacheTtl.home,
+      private: false,
+      refresh: refresh,
+    );
+    final items = parseRatedVideos(r.body);
+    return ApiPage(items, stale: r.stale, fetchedAt: r.fetchedAt, rawCount: itemsOf(r.body).length);
+  }
+
+  /// مقاطع المصدر ← قنواتها (videos.list، وحدة) ← قائمة رفع كل قناة (UC→UU بلا
+  /// طلب، وحدة للقناة) ← مدد الكل دفعة واحدة (وحدة). الاستبعاد بعد الجلب فلا
+  /// يغيّر مفاتيح الكاش.
+  @override
+  Future<ApiPage<ListenedChannelPicks>> listenedChannelPicks(
+    List<String> seedVideoIds, {
+    Set<String> exclude = const {},
+    bool refresh = false,
+  }) =>
+      _scoped(() => _listenedImpl(seedVideoIds, exclude, refresh: refresh));
+
+  Future<ApiPage<ListenedChannelPicks>> _listenedImpl(
+    List<String> seedVideoIds,
+    Set<String> exclude, {
+    required bool refresh,
+  }) async {
+    final seeds = seedVideoIds.toSet().take(HomeLimits.seeds).toList();
+    if (seeds.isEmpty) return const ApiPage([]);
+    final src = await _get(
+      'videos',
+      {'part': 'snippet', 'id': seeds.join(','), 'fields': 'items(id,snippet(channelId,channelTitle))'},
+      cost: QuotaCost.read,
+      ttl: CacheTtl.home,
+      private: true,
+      refresh: refresh,
+    );
+    final channelOf = parseVideoChannels(src.body);
+    // الأكثر حضوراً في المصدر أولاً (المصدر مرتّب بالأحدث)، والتعادل للأسبق ظهوراً.
+    final count = <String, int>{};
+    final first = <String, int>{};
+    final title = <String, String>{};
+    for (var i = 0; i < seeds.length; i++) {
+      final c = channelOf[seeds[i]];
+      if (c == null) continue;
+      count[c.channelId] = (count[c.channelId] ?? 0) + 1;
+      first.putIfAbsent(c.channelId, () => i);
+      title.putIfAbsent(c.channelId, () => c.title);
+    }
+    final ranked = (count.keys.where((id) => uploadsPlaylistOf(id) != null).toList()
+          ..sort((a, b) => count[b]! != count[a]! ? count[b]!.compareTo(count[a]!) : first[a]!.compareTo(first[b]!)))
+        .take(HomeLimits.channels)
+        .toList();
+    if (ranked.isEmpty) return ApiPage(const [], stale: src.stale, fetchedAt: src.fetchedAt);
+
+    var stale = src.stale;
+    var oldest = src.fetchedAt;
+    final failures = <AppFailure>[];
+    final fetched = await Future.wait([
+      for (final id in ranked)
+        () async {
+          try {
+            final r = await _playlistPage(uploadsPlaylistOf(id)!,
+                max: HomeLimits.fetchPerChannel, refresh: refresh, private: true, ttl: CacheTtl.home);
+            return (id: id, videos: parsePlaylistItems(r.body).map((v) => v.ref).toList(), r: r);
+          } on AppFailure catch (f) {
+            if (_fatalForSection(f)) rethrow;
+            failures.add(f);
+            return null;
+          }
+        }(),
+    ]);
+    final ok = [for (final f in fetched) ?f];
+    if (ok.isEmpty) throw failures.first;
+    for (final f in ok) {
+      stale = stale || f.r.stale;
+      oldest = _older(oldest, f.r.fetchedAt);
+    }
+    // مدد كل ما جُلب (قبل الاستبعاد) دفعة واحدة: وحدة واحدة ومفتاح كاش ثابت.
+    final durations = await _durations([for (final f in ok) for (final v in f.videos) v.videoId]);
+    final picks = <ListenedChannelPicks>[];
+    for (final f in ok) {
+      final videos = [
+        for (final v in f.videos)
+          if (!exclude.contains(v.videoId)) _withDuration(v, durations),
+      ].take(HomeLimits.showPerChannel).toList();
+      if (videos.isNotEmpty) picks.add(ListenedChannelPicks(channelId: f.id, title: title[f.id] ?? '', videos: videos));
+    }
+    return ApiPage(picks, stale: stale, fetchedAt: oldest);
+  }
+
   @override
   Future<String?> myChannelTitle() =>
       _scoped(() => _myChannelTitleImpl());
@@ -420,6 +603,7 @@ class YouTubeDataApi implements YouTubeApi {
     bool refresh = false,
     bool withTotal = false,
     bool private = false,
+    Duration ttl = CacheTtl.lists,
   }) =>
       _get(
         'playlistItems',
@@ -433,7 +617,7 @@ class YouTubeDataApi implements YouTubeApi {
               'thumbnails(default/url,medium/url)),contentDetails/videoPublishedAt)',
         },
         cost: QuotaCost.read,
-        ttl: CacheTtl.lists,
+        ttl: ttl,
         private: private,
         refresh: refresh,
       );
@@ -517,7 +701,7 @@ class YouTubeDataApi implements YouTubeApi {
     final now = _clock.now();
     if (!refresh && cached != null && cached.isFresh(now)) {
       final body = _decode(cached.json);
-      if (body != null) return _Fetched(body, stale: false);
+      if (body != null) return _Fetched(body, stale: false, fetchedAt: cached.fetchedAt);
     }
 
     // النسخة المحفوظة قُرئت قبل أي مسح لاحق: لا تُعاد إن تغيّر الجيل.
@@ -525,7 +709,7 @@ class YouTubeDataApi implements YouTubeApi {
       _guard(generation);
       final body = cached == null ? null : _decode(cached.json);
       if (body == null) throw f;
-      return _Fetched(body, stale: true);
+      return _Fetched(body, stale: true, fetchedAt: cached!.fetchedAt);
     }
 
     final exhaustedKind =
@@ -574,7 +758,7 @@ class YouTubeDataApi implements YouTubeApi {
             private: private,
           ));
       _guard(generation);
-      return _Fetched(body, stale: false);
+      return _Fetched(body, stale: false, fetchedAt: _clock.now());
     }
 
     Object? errorBody;
@@ -636,7 +820,12 @@ class _HttpFailure extends AppFailure {
 }
 
 class _Fetched {
-  const _Fetched(this.body, {required this.stale});
+  const _Fetched(this.body, {required this.stale, required this.fetchedAt});
   final Json body;
   final bool stale;
+
+  /// وقت جلب البيانات فعلاً (الكاش: وقت كتابته).
+  final DateTime fetchedAt;
 }
+
+DateTime _older(DateTime a, DateTime b) => a.isBefore(b) ? a : b;

@@ -140,10 +140,9 @@ class EmptyListView extends StatelessWidget {
       );
 }
 
-/// هياكل صفوف رمادية بشكل بطاقة الفيديو (لا دوّامة وسط الشاشة).
-class SkeletonList extends StatelessWidget {
-  const SkeletonList({super.key, this.rows = 6});
-  final int rows;
+/// صف هيكلي رمادي بشكل بطاقة الفيديو.
+class SkeletonRow extends StatelessWidget {
+  const SkeletonRow({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -152,28 +151,37 @@ class SkeletonList extends StatelessWidget {
           height: h,
           decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(6)),
         );
-    return ListView.builder(
-      key: const Key('skeleton'),
-      physics: const NeverScrollableScrollPhysics(),
-      itemCount: rows,
-      itemBuilder: (_, _) => Padding(
-        padding: const EdgeInsetsDirectional.symmetric(horizontal: 16, vertical: 8),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            bar(120, 67.5),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [bar(double.infinity, 14), const SizedBox(height: 8), bar(120, 12)],
-              ),
+    return Padding(
+      padding: const EdgeInsetsDirectional.symmetric(horizontal: 16, vertical: 8),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          bar(120, 67.5),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [bar(double.infinity, 14), const SizedBox(height: 8), bar(120, 12)],
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
+}
+
+/// هياكل صفوف رمادية بشكل بطاقة الفيديو (لا دوّامة وسط الشاشة).
+class SkeletonList extends StatelessWidget {
+  const SkeletonList({super.key, this.rows = 6});
+  final int rows;
+
+  @override
+  Widget build(BuildContext context) => ListView.builder(
+        key: const Key('skeleton'),
+        physics: const NeverScrollableScrollPhysics(),
+        itemCount: rows,
+        itemBuilder: (_, _) => const SkeletonRow(),
+      );
 }
 
 /// قائمة من [PagedLoader]: هياكل عند التحميل الأول، خطأ في الموضع، فراغ ودي،

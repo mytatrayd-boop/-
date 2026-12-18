@@ -13,7 +13,9 @@ import 'data/local/app_database.dart';
 import 'data/auth/auth_session_store.dart';
 import 'data/auth/google_auth_gateway.dart';
 import 'data/auth/google_auth_service.dart';
+import 'data/settings/prefs_home_tab_store.dart';
 import 'data/settings/prefs_locale_store.dart';
+import 'domain/ports/home_tab_store.dart';
 import 'data/settings/prefs_risk_ack_store.dart';
 import 'data/settings/prefs_speed_store.dart';
 import 'data/local/drift_api_cache_store.dart';
@@ -49,6 +51,13 @@ Future<void> main() async {
   } catch (_) {
     // فشل القراءة: لغة الجهاز/العربية.
   }
+  final homeTabStore = PrefsHomeTabStore();
+  HomeTab? homeTab;
+  try {
+    homeTab = await homeTabStore.load();
+  } catch (_) {
+    // فشل القراءة: أول تشغيل («مقترحة»).
+  }
   final info = await PackageInfo.fromPlatform();
   // الحساب (D7/D22): لا يُمرَّر إلى المستخرج أبداً. الاستعادة صامتة ولا تؤخر الإقلاع.
   final auth = GoogleAuthService(PluginGoogleAuthGateway(), SecureAuthSessionStore());
@@ -64,6 +73,8 @@ Future<void> main() async {
   runApp(ProviderScope(
     overrides: [
       localeStoreProvider.overrideWithValue(localeStore),
+      homeTabStoreProvider.overrideWithValue(homeTabStore),
+      initialHomeTabProvider.overrideWithValue(homeTab),
       initialLanguageCodeProvider.overrideWithValue(languageCode),
       appVersionProvider.overrideWithValue(info.version),
       playbackControllerProvider.overrideWithValue(handler),

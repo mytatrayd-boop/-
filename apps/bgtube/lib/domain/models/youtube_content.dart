@@ -54,10 +54,19 @@ class ChannelResult extends SearchResult {
   final ChannelSummary channel;
 }
 
+/// قناة استمعت إليها مع آخر مقاطعها («لأنك استمعت إلى …»، الميزة 11).
+class ListenedChannelPicks {
+  const ListenedChannelPicks({required this.channelId, required this.title, required this.videos});
+
+  final String channelId;
+  final String title;
+  final List<VideoRef> videos;
+}
+
 /// صفحة من نتائج الواجهة. [stale] = نسخة محفوظة منتهية الصلاحية خُدمت بدل الشبكة
 /// (نفاد الحصة أو انقطاع)، فتعرض الواجهة «هذه نسخة محفوظة».
 class ApiPage<T> {
-  const ApiPage(this.items, {this.nextPageToken, this.stale = false, this.total, this.rawCount});
+  const ApiPage(this.items, {this.nextPageToken, this.stale = false, this.total, this.rawCount, this.fetchedAt});
 
   final List<T> items;
   final String? nextPageToken;
@@ -69,6 +78,9 @@ class ApiPage<T> {
   /// عدد العناصر في الرد قبل التصفية (الخاص والمحذوف يُسقطان). null = كعدد [items].
   /// صفحة صُفّيت كلها (rawCount > 0) ليست نهاية القائمة (مراجعة D30).
   final int? rawCount;
+
+  /// وقت جلب البيانات فعلاً (الكاش: وقت كتابته؛ المركّب: أقدمها). null = غير معروف.
+  final DateTime? fetchedAt;
 
   /// الرد نفسه بلا عناصر: نهاية القائمة حتى لو أعاد الخادم رمزاً تالياً.
   bool get emptyResponse => (rawCount ?? items.length) == 0;

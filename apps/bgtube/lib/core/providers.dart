@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/widgets.dart' show WidgetsBinding;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'app_failure.dart';
@@ -11,6 +12,7 @@ import '../domain/ports/local_playlist_repository.dart';
 import '../domain/ports/locale_store.dart';
 import '../domain/ports/playback_controller.dart';
 import '../domain/ports/playback_queue.dart';
+import '../domain/ports/home_tab_store.dart';
 import '../domain/ports/risk_ack_store.dart';
 import '../domain/ports/youtube_api.dart';
 import '../domain/models/video_ref.dart';
@@ -60,6 +62,29 @@ final initialLanguageCodeProvider = Provider<String?>((ref) => null);
 
 /// تخزين اللغة. يُستبدل في main بتنفيذ shared_preferences؛ الافتراضي لا يحفظ شيئاً.
 final localeStoreProvider = Provider<LocaleStore>((ref) => const _NoLocaleStore());
+
+/// آخر وجه اختاره المستخدم في الرئيسية وقت الإقلاع (null = أول تشغيل). يُستبدل في main.
+final initialHomeTabProvider = Provider<HomeTab?>((ref) => null);
+
+/// تخزين وجه الرئيسية. يُستبدل في main بتنفيذ shared_preferences؛ الافتراضي لا يحفظ.
+final homeTabStoreProvider = Provider<HomeTabStore>((ref) => const _NoHomeTabStore());
+
+class _NoHomeTabStore implements HomeTabStore {
+  const _NoHomeTabStore();
+  @override
+  Future<HomeTab?> load() async => null;
+  @override
+  Future<void> save(HomeTab tab) async {}
+}
+
+/// رمز منطقة الجهاز لرواج يوتيوب (ISO 3166-1 alpha-2)، والافتراضي SA (الميزة 11).
+final regionCodeProvider = Provider<String>((ref) {
+  for (final l in WidgetsBinding.instance.platformDispatcher.locales) {
+    final c = l.countryCode;
+    if (c != null && RegExp(r'^[A-Za-z]{2}$').hasMatch(c)) return c.toUpperCase();
+  }
+  return 'SA';
+});
 
 /// إصدار التطبيق لشاشة الإعدادات. يُستبدل في main.
 final appVersionProvider = Provider<String>((ref) => '');
@@ -128,6 +153,13 @@ class _NoYouTubeApi implements YouTubeApi {
   Future<ApiPage<VideoRef>> likedVideos({String? pageToken, bool refresh = false}) async => throw _f;
   @override
   Future<ApiPage<ChannelSummary>> mySubscriptions({String? pageToken, bool refresh = false}) async => throw _f;
+  @override
+  Future<ApiPage<VideoRef>> trendingForListening({required String regionCode, bool refresh = false}) async =>
+      throw _f;
+  @override
+  Future<ApiPage<ListenedChannelPicks>> listenedChannelPicks(List<String> seedVideoIds,
+          {Set<String> exclude = const {}, bool refresh = false}) async =>
+      throw _f;
   @override
   Future<String?> myChannelTitle() async => throw _f;
   @override

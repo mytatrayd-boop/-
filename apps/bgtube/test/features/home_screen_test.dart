@@ -7,6 +7,7 @@ import 'package:bgtube/domain/models/now_playing.dart';
 import 'package:bgtube/domain/models/video_ref.dart';
 import 'package:bgtube/domain/models/youtube_content.dart';
 import 'package:bgtube/domain/ports/auth_service.dart';
+import 'package:bgtube/domain/ports/home_tab_store.dart';
 import 'package:bgtube/domain/ports/playback_queue.dart';
 import 'package:bgtube/domain/ports/youtube_api.dart';
 import 'package:bgtube/features/player/player_screen.dart';
@@ -88,6 +89,27 @@ class FakeApi implements YouTubeApi {
     return onSubscriptions(pageToken);
   }
 
+  // ── المقترحة (الميزة 11) ──
+  final trendingCalls = <({String region, bool refresh})>[];
+  final listenedCalls = <({List<String> seeds, Set<String> exclude, bool refresh})>[];
+  FutureOr<ApiPage<VideoRef>> Function(String region, bool refresh) onTrending =
+      (_, _) => const ApiPage([]);
+  FutureOr<ApiPage<ListenedChannelPicks>> Function(List<String> seeds, Set<String> exclude, bool refresh)
+      onListened = (_, _, _) => const ApiPage([]);
+
+  @override
+  Future<ApiPage<VideoRef>> trendingForListening({required String regionCode, bool refresh = false}) async {
+    trendingCalls.add((region: regionCode, refresh: refresh));
+    return onTrending(regionCode, refresh);
+  }
+
+  @override
+  Future<ApiPage<ListenedChannelPicks>> listenedChannelPicks(List<String> seedVideoIds,
+      {Set<String> exclude = const {}, bool refresh = false}) async {
+    listenedCalls.add((seeds: seedVideoIds, exclude: exclude, refresh: refresh));
+    return onListened(seedVideoIds, exclude, refresh);
+  }
+
   @override
   Future<String?> myChannelTitle() async {
     titleCalls++;
@@ -112,10 +134,12 @@ Future<void> pumpHome(
   AuthStatus status = AuthStatus.signedIn,
   FakePlaylists? playlists,
   Locale locale = const Locale('ar'),
+  HomeTab? tab = HomeTab.subscriptions,
 }) async {
   await t.pumpWidget(ProviderScope(
     overrides: [
       playbackControllerProvider.overrideWithValue(c),
+      initialHomeTabProvider.overrideWithValue(tab),
       youTubeApiProvider.overrideWithValue(api),
       authServiceProvider.overrideWithValue(FakeAuthService(status)),
       riskAckStoreProvider.overrideWithValue(MemRiskAckStore(true)),
@@ -395,6 +419,7 @@ void main() {
       await t.pumpWidget(ProviderScope(
         overrides: [
           playbackControllerProvider.overrideWithValue(c),
+          initialHomeTabProvider.overrideWithValue(HomeTab.subscriptions),
           youTubeApiProvider.overrideWithValue(api),
           authServiceProvider.overrideWithValue(auth),
           localPlaylistRepositoryProvider.overrideWithValue(FakePlaylists()),
@@ -449,6 +474,7 @@ void main() {
       await t.pumpWidget(ProviderScope(
         overrides: [
           playbackControllerProvider.overrideWithValue(c),
+          initialHomeTabProvider.overrideWithValue(HomeTab.subscriptions),
           youTubeApiProvider.overrideWithValue(api),
           authServiceProvider.overrideWithValue(auth),
           localPlaylistRepositoryProvider.overrideWithValue(FakePlaylists()),

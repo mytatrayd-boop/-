@@ -1,3 +1,4 @@
+import 'package:bgtube/domain/ports/home_tab_store.dart';
 import 'package:bgtube/app.dart';
 import 'package:bgtube/core/providers.dart';
 import 'package:bgtube/data/settings/prefs_locale_store.dart';
@@ -33,6 +34,7 @@ Future<void> pumpApp(WidgetTester t, MemStore store, {Locale? device}) async {
       localeStoreProvider.overrideWithValue(store),
       initialLanguageCodeProvider.overrideWithValue(store.value),
       appVersionProvider.overrideWithValue('1.2.3'),
+      initialHomeTabProvider.overrideWithValue(HomeTab.subscriptions),
     ],
     child: const BgtubeApp(),
   ));

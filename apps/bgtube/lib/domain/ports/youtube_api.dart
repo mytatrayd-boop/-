@@ -33,6 +33,19 @@ abstract interface class YouTubeApi {
   /// اسم قناة المستخدم (`channels.list?mine=true`، وحدة). null إن لم تكن له قناة.
   Future<String?> myChannelTitle();
 
+  /// «مختارة من يوتيوب» (الميزة 11، D31): `videos.list?chart=mostPopular` بمنطقة
+  /// [regionCode] في حتى 3 تصنيفات تناسب الاستماع، وحدة لكل تصنيف. التصنيف الفاشل
+  /// أو الفارغ يُسقط بصمت، وإن لم يبقَ شيء فالرواج العام. صفحة واحدة بلا رمز تالٍ.
+  Future<ApiPage<VideoRef>> trendingForListening({required String regionCode, bool refresh = false});
+
+  /// «لأنك استمعت إلى …»: حتى 3 قنوات من [seedVideoIds] (مرتّبة بالأحدث) وآخر مقاطع
+  /// كل منها مستبعداً [exclude]. ≈ 5 وحدات. قنوات بلا مقاطع بعد الاستبعاد تُحذف.
+  Future<ApiPage<ListenedChannelPicks>> listenedChannelPicks(
+    List<String> seedVideoIds, {
+    Set<String> exclude = const {},
+    bool refresh = false,
+  });
+
   /// تقدير الحصة لليوم الحالي (بتوقيت المحيط الهادئ).
   Future<QuotaUsage> quotaToday();
 }
